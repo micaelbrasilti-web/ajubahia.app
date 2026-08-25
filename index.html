@@ -1146,6 +1146,41 @@ h1 {
 .btn-admin-save:active{transform:scale(.98)}
 
 
+/* ====== RECURSOS DO PAINEL ADMINISTRATIVO ====== */
+.margin-calc{margin:14px 0 2px;padding:12px;border:1px solid #dbeafe;border-radius:14px;background:linear-gradient(135deg,#f0f8ff,#f8fbff)}
+.margin-calc-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.margin-calc-head strong{font-size:11px;color:var(--navy);text-transform:uppercase;letter-spacing:.5px}
+.margin-result{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:8px}
+.margin-result small{font-size:9px;color:var(--text-muted);font-weight:800}
+.margin-value{font-size:24px;font-weight:950;color:#0784c7}
+.btn-calc-margin{border:0;border-radius:10px;padding:9px 12px;background:#07549a;color:#fff;font-size:10px;font-weight:900;cursor:pointer}
+.btn-calc-margin:active{transform:scale(.98)}
+.margin-note{font-size:9px;color:var(--text-muted);margin-top:6px;line-height:1.4}
+.assoc-row{cursor:pointer;transition:.18s ease}
+.assoc-row:hover{background:#f8fafc}
+.assoc-open{font-size:9px;font-weight:900;color:#0784c7;margin-left:auto}
+.admin-detail-overlay{position:fixed;inset:0;background:rgba(3,15,30,.68);display:none;align-items:center;justify-content:center;padding:18px;z-index:99999;backdrop-filter:blur(5px)}
+.admin-detail-overlay.show{display:flex}
+.admin-detail-card{width:min(620px,100%);max-height:88vh;overflow:auto;background:#fff;border-radius:22px;padding:18px;box-shadow:0 24px 70px rgba(0,0,0,.32);border-top:4px solid var(--red)}
+.admin-detail-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.admin-detail-avatar{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,#07549a,#0284c7);color:#fff;display:grid;place-items:center;font-weight:950;font-size:14px}
+.admin-detail-head h3{margin:0;color:var(--navy);font-size:16px}
+.admin-detail-head small{color:var(--text-muted);font-size:10px}
+.admin-detail-close{margin-left:auto;border:0;background:#fee2e2;color:#b91c1c;width:34px;height:34px;border-radius:50%;font-weight:900;cursor:pointer}
+.detail-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-bottom:14px}
+.detail-box{padding:11px;border:1px solid var(--gray-border);border-radius:13px;background:#f8fafc}
+.detail-box small{display:block;color:var(--text-muted);font-size:8.5px;text-transform:uppercase;font-weight:900;letter-spacing:.4px;margin-bottom:4px}
+.detail-box strong{color:var(--navy);font-size:11px}
+.detail-box.full{grid-column:1/-1}
+.detail-section-title{font-size:10px;font-weight:950;text-transform:uppercase;letter-spacing:.7px;color:var(--red);margin:14px 0 8px}
+.detail-plan{padding:13px;border:1px solid #dbeafe;border-radius:14px;background:#f0f8ff;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.detail-plan strong{font-size:13px;color:var(--navy)}
+.detail-plan span{font-size:10px;font-weight:900;color:#0784c7}
+.status-pill{display:inline-flex;padding:5px 9px;border-radius:999px;font-size:9px;font-weight:950}
+.status-ok{background:#dcfce7;color:#047857}.status-bad{background:#fee2e2;color:#b91c1c}
+@media(max-width:600px){.detail-grid{grid-template-columns:1fr}.detail-box.full{grid-column:auto}.margin-calc-head{align-items:flex-start;flex-direction:column}.btn-calc-margin{width:100%}}
+
+
 /* ====== REFINO VISUAL (acabamento premium) ====== */
 .content{
   background: linear-gradient(155deg, rgba(255,255,255,.13), rgba(255,255,255,.05));
@@ -1434,8 +1469,58 @@ h1{ text-shadow: 0 2px 12px rgba(0,0,0,.35); }
 
         <div class="modal-actions" style="margin-top:10px;">
           <button class="btn-back" onclick="goToStep3From4()">VOLTAR</button>
-          <button class="cta" id="btnStep4Next" disabled onclick="goToStep5()">ASSINAR E AVANÇAR</button>
+          <button class="cta" id="btnStep4Next" disabled onclick="openSignatureStep()">ASSINAR E AVANÇAR</button>
         </div>
+      </div>
+    </div>
+
+    <div class="overlay" id="overlayRegSignature">
+      <div class="modal">
+        <button class="close" onclick="closeRegister()">×</button>
+        <div class="modal-tag">ETAPA 4/5 • ASSINATURA ELETRÔNICA</div>
+        <h2>Confirmação da Assinatura</h2>
+        <p>Você está prestes a assinar eletronicamente seu Termo de Serviço.</p>
+
+        <div class="modal-detail-box">
+          <div class="modal-detail-title">Dados da contratação</div>
+          <ul class="modal-detail-list">
+            <li>Plano selecionado: <strong id="signaturePlanValue">R$ 65,00/mês</strong></li>
+            <li>CPF: <strong id="signatureCpf">•••.•••.•••-••</strong></li>
+            <li>Telefone confirmado: <strong id="signaturePhone">(••) •••••-••••</strong></li>
+          </ul>
+        </div>
+
+        <div class="modal-detail-box">
+          <div class="modal-detail-title">Autenticação</div>
+          <p style="margin-bottom:0;">A identidade foi validada na Etapa 2 por meio do código de confirmação enviado ao contato informado.</p>
+        </div>
+
+        <p style="font-size:10.5px; font-weight:600; color:#334155;">Ao confirmar, você declara que está de acordo com os Termos de Serviço e autoriza a contratação do plano selecionado.</p>
+
+        <div class="modal-actions" style="margin-top:12px;">
+          <button class="btn-back" onclick="goBackToPlanStep()">VOLTAR</button>
+          <button class="cta" onclick="confirmElectronicSignature()">CONFIRMAR E ASSINAR</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="overlay" id="overlayRegSignatureSuccess">
+      <div class="modal">
+        <div class="success-icon">✓</div>
+        <div class="modal-tag" style="text-align:center;">ASSINATURA CONCLUÍDA</div>
+        <h2 style="text-align:center; margin-right:0;">Termo assinado com sucesso!</h2>
+        <p style="text-align:center;">Seu Termo de Serviço foi registrado eletronicamente.</p>
+
+        <div class="modal-detail-box">
+          <ul class="modal-detail-list">
+            <li>Protocolo: <strong id="signatureProtocol">AJB-2026-000123</strong></li>
+            <li>Data: <strong id="signatureDate">--/--/----</strong></li>
+            <li>Horário: <strong id="signatureTime">--:--:--</strong></li>
+          </ul>
+        </div>
+
+        <p style="font-size:10px; text-align:center; margin-bottom:10px;">A assinatura foi vinculada ao processo de autenticação realizado na Etapa 2.</p>
+        <button class="cta" onclick="continueAfterSignature()">CONTINUAR →</button>
       </div>
     </div>
 
@@ -1824,11 +1909,18 @@ h1{ text-shadow: 0 2px 12px rgba(0,0,0,.35); }
               <div class="ficha-field"><label>Consultor</label><input id="fConsultor" placeholder="Nome do consultor"></div>
             </div>
 
+            <div class="ficha-legend">Margem consignável</div>
+            <div class="margin-calc">
+              <div class="margin-calc-head"><strong>Margem disponível</strong><button type="button" class="btn-calc-margin" onclick="calcularMargemAdmin()">CALCULAR MARGEM</button></div>
+              <div class="margin-result"><small id="marginCalcLabel">Ainda não calculada</small><span class="margin-value" id="adminMarginValue">R$ 0,00</span></div>
+              <div class="margin-note" id="marginCalcNote">Clique em “CALCULAR MARGEM” para gerar a margem disponível antes de escolher o plano.</div>
+            </div>
+
             <div class="ficha-legend">Plano</div>
             <div class="plan-pick">
-              <label><input type="radio" name="fPlano" value="Familiar Essencial - R$ 65,00" checked> Familiar Essencial — R$ 65,00</label>
-              <label><input type="radio" name="fPlano" value="Individual Premium - R$ 89,00"> Individual Premium — R$ 89,00</label>
-              <label><input type="radio" name="fPlano" value="Familiar Premium - R$ 129,00"> Familiar Premium — R$ 129,00</label>
+              <label class="admin-plan-option"><input type="radio" name="fPlano" value="Plano R$ 79,00/mês" data-value="79"> Plano R$ 79,00/mês — Acesso completo + Carteira digital</label>
+              <label class="admin-plan-option"><input type="radio" name="fPlano" value="Plano R$ 65,00/mês" data-value="65"> Plano R$ 65,00/mês — Assistência Jurídica + Telemedicina</label>
+              <label class="admin-plan-option"><input type="radio" name="fPlano" value="Plano R$ 49,00/mês" data-value="49"> Plano R$ 49,00/mês — Assistência básica e Descontos</label>
             </div>
 
             <div class="ficha-legend">Termo de filiação</div>
@@ -1848,6 +1940,39 @@ h1{ text-shadow: 0 2px 12px rgba(0,0,0,.35); }
           </div>
         </section>
       </main>
+    </div>
+
+    <div class="admin-detail-overlay" id="adminDetailOverlay" onclick="if(event.target===this)closeAdminDetail()">
+      <div class="admin-detail-card">
+        <div class="admin-detail-head">
+          <div class="admin-detail-avatar" id="detailAvatar">MS</div>
+          <div><h3 id="detailName">Associado</h3><small id="detailVinculo">Vínculo</small></div>
+          <button class="admin-detail-close" onclick="closeAdminDetail()">✕</button>
+        </div>
+        <div class="detail-grid">
+          <div class="detail-box"><small>CPF</small><strong id="detailCpf">—</strong></div>
+          <div class="detail-box"><small>Matrícula</small><strong id="detailMatricula">—</strong></div>
+          <div class="detail-box"><small>Órgão</small><strong id="detailOrgao">—</strong></div>
+          <div class="detail-box"><small>Cargo / Função</small><strong id="detailCargo">—</strong></div>
+          <div class="detail-box"><small>Telefone</small><strong id="detailCel">—</strong></div>
+          <div class="detail-box"><small>E-mail</small><strong id="detailEmail">—</strong></div>
+        </div>
+        <div class="detail-section-title">Situação financeira</div>
+        <div class="detail-grid">
+          <div class="detail-box"><small>Margem disponível</small><strong id="detailMargin">R$ 0,00</strong></div>
+          <div class="detail-box"><small>Status financeiro</small><span id="detailStatus" class="status-pill status-ok">ADIMPLENTE</span></div>
+          <div class="detail-box"><small>Mensalidade</small><strong id="detailMonthly">R$ 0,00/mês</strong></div>
+          <div class="detail-box"><small>Próximo vencimento</small><strong id="detailDue">—</strong></div>
+        </div>
+        <div class="detail-section-title">Planos assinados</div>
+        <div class="detail-plan"><strong id="detailPlan">—</strong><span id="detailPlanSince">Desde —</span></div>
+        <div class="detail-section-title">Resumo</div>
+        <div class="detail-grid">
+          <div class="detail-box"><small>Cadastro</small><strong id="detailCadastro">Ativo</strong></div>
+          <div class="detail-box"><small>Termo de filiação</small><strong id="detailTermo">Assinado</strong></div>
+          <div class="detail-box full"><small>Observações</small><strong id="detailObs">Sem pendências registradas.</strong></div>
+        </div>
+      </div>
     </div>
 
     <div class="toast" id="toast"></div>
@@ -2315,6 +2440,7 @@ function openRegisterStep1(){
   document.getElementById("tipoServidor").value = "municipio";
   document.getElementById("selectMunicipio").value = "Salvador";
   document.getElementById("groupMunicipio").style.display = "flex";
+  resetSignatureFlow();
   document.getElementById("overlayReg1").classList.add("show");
   clearInterval(timer);
 }
@@ -2497,7 +2623,42 @@ function validatePlanStep(){
   document.getElementById("btnStep4Next").disabled = !(t && a && selectedPlanValue !== null);
 }
 
-function goToStep5(){
+function openSignatureStep(){
+  if(!document.getElementById("checkTermos").checked || !document.getElementById("checkAssinatura").checked || selectedPlanValue === null){
+    toast("Leia os termos, confirme as declarações e selecione um plano.");
+    return;
+  }
+
+  const cpf = document.getElementById("cpfServidorConf").value.trim();
+  const contato = document.getElementById("contatoSeguranca").value.trim();
+  const plan = Number(selectedPlanValue);
+
+  document.getElementById("signaturePlanValue").textContent = `R$ ${plan.toFixed(2).replace('.', ',')}/mês`;
+  document.getElementById("signatureCpf").textContent = cpf || "Não informado";
+  document.getElementById("signaturePhone").textContent = contato || "Não informado";
+
+  document.getElementById("overlayReg4").classList.remove("show");
+  document.getElementById("overlayRegSignature").classList.add("show");
+}
+
+function goBackToPlanStep(){
+  document.getElementById("overlayRegSignature").classList.remove("show");
+  document.getElementById("overlayReg4").classList.add("show");
+}
+
+function confirmElectronicSignature(){
+  const agora = new Date();
+  const protocolo = `AJB-${agora.getFullYear()}-${String(Date.now()).slice(-6)}`;
+
+  document.getElementById("signatureProtocol").textContent = protocolo;
+  document.getElementById("signatureDate").textContent = agora.toLocaleDateString("pt-BR");
+  document.getElementById("signatureTime").textContent = agora.toLocaleTimeString("pt-BR");
+
+  document.getElementById("overlayRegSignature").classList.remove("show");
+  document.getElementById("overlayRegSignatureSuccess").classList.add("show");
+}
+
+function continueAfterSignature(){
   const cpf = document.getElementById("cpfServidorConf").value.trim();
   const nome = document.getElementById("nomeServidorConf").value.trim() || "João da Silva Santos";
 
@@ -2506,8 +2667,17 @@ function goToStep5(){
     document.getElementById("newNomeExibicao").value = nome;
   }
 
-  document.getElementById("overlayReg4").classList.remove("show");
+  document.getElementById("overlayRegSignatureSuccess").classList.remove("show");
   document.getElementById("overlayReg5").classList.add("show");
+}
+
+function goToStep5(){
+  continueAfterSignature();
+}
+
+function resetSignatureFlow(){
+  document.getElementById("overlayRegSignature").classList.remove("show");
+  document.getElementById("overlayRegSignatureSuccess").classList.remove("show");
 }
 
 function finishRegister(){
@@ -2536,6 +2706,7 @@ function goToStep4From5(){ document.getElementById("overlayReg5").classList.remo
 
 function closeRegister(){
   document.querySelectorAll(".overlay").forEach(o => o.classList.remove("show"));
+  resetSignatureFlow();
   restart();
 }
 
@@ -2632,11 +2803,11 @@ setupUser("SM", "João da Silva Santos", "987654-3");
 /* ================= ÁREA ADMINISTRATIVA ================= */
 var totalAssociados = Math.floor(Math.random() * 201) + 100; /* 100 a 300 */
 var associadosDemo = [
-  ["Maria Souza Andrade","Municipal · Salvador"],
-  ["Carlos Eduardo Lima","Estadual · SEC-BA"],
-  ["Ana Paula Ferreira","Municipal · Alagoinhas"],
-  ["Roberto Nunes Dias","Estadual · SESAB"],
-  ["Juliana Ribeiro Matos","Municipal · Feira de Santana"]
+  {nome:"Maria Souza Andrade", vinculo:"Municipal", local:"Salvador", cpf:"123.456.789-01", matricula:"2024-11872", orgao:"Prefeitura de Salvador", cargo:"Assistente Administrativa", cel:"(71) 98888-1020", email:"maria.andrade@email.com", margem:85, plano:"Plano R$ 65,00/mês", desde:"12/06/2026", status:"ADIMPLENTE", mensalidade:65, vencimento:"10/09/2026", obs:"Sem pendências registradas."},
+  {nome:"Carlos Eduardo Lima", vinculo:"Estadual", local:"SEC-BA", cpf:"234.567.890-12", matricula:"2019-44581", orgao:"Secretaria da Educação", cargo:"Professor", cel:"(71) 97777-2231", email:"carlos.lima@email.com", margem:79, plano:"Plano R$ 79,00/mês", desde:"03/04/2026", status:"ADIMPLENTE", mensalidade:79, vencimento:"08/09/2026", obs:"Servidor estadual: plano de R$ 79,00 obrigatório."},
+  {nome:"Ana Paula Ferreira", vinculo:"Municipal", local:"Alagoinhas", cpf:"345.678.901-23", matricula:"2022-39104", orgao:"Prefeitura de Alagoinhas", cargo:"Técnica Administrativa", cel:"(75) 96666-3312", email:"ana.ferreira@email.com", margem:49, plano:"Plano R$ 49,00/mês", desde:"21/05/2026", status:"INADIMPLENTE", mensalidade:49, vencimento:"05/08/2026", obs:"Mensalidade de agosto em aberto."},
+  {nome:"Roberto Nunes Dias", vinculo:"Estadual", local:"SESAB", cpf:"456.789.012-34", matricula:"2018-55290", orgao:"Secretaria da Saúde", cargo:"Técnico de Enfermagem", cel:"(71) 95555-4410", email:"roberto.dias@email.com", margem:120, plano:"Plano R$ 79,00/mês", desde:"14/02/2026", status:"ADIMPLENTE", mensalidade:79, vencimento:"12/09/2026", obs:"Servidor estadual: somente plano de R$ 79,00 disponível."},
+  {nome:"Juliana Ribeiro Matos", vinculo:"Municipal", local:"Feira de Santana", cpf:"567.890.123-45", matricula:"2023-67122", orgao:"Prefeitura de Feira de Santana", cargo:"Analista de Gestão", cel:"(75) 94444-5521", email:"juliana.matos@email.com", margem:65, plano:"Plano R$ 65,00/mês", desde:"29/07/2026", status:"ADIMPLENTE", mensalidade:65, vencimento:"15/09/2026", obs:"Cadastro e termo sem pendências."}
 ];
 
 function openAdminLogin(){
@@ -2668,9 +2839,10 @@ function renderAdminStats(){
   document.getElementById("assocEst").textContent = totalAssociados - mun;
   document.getElementById("assocPend").textContent = Math.floor(Math.random()*9)+1;
   var list = document.getElementById("assocList");
-  list.innerHTML = associadosDemo.map(function(a){
-    var ini = a[0].split(" ").map(function(n){return n[0]}).join("").substring(0,2).toUpperCase();
-    return '<div class="assoc-row"><div class="assoc-av">'+ini+'</div><div><strong>'+a[0]+'</strong><small>'+a[1]+'</small></div><span class="assoc-tag">ATIVO</span></div>';
+  list.innerHTML = associadosDemo.map(function(a, idx){
+    var ini = a.nome.split(" ").map(function(n){return n[0]}).join("").substring(0,2).toUpperCase();
+    var statusClass = a.status === "INADIMPLENTE" ? "status-bad" : "status-ok";
+    return '<div class="assoc-row" onclick="openAdminDetail('+idx+')"><div class="assoc-av">'+ini+'</div><div><strong>'+a.nome+'</strong><small>'+a.vinculo+' · '+a.local+' · '+a.plano+'</small></div><span class="assoc-tag '+statusClass+'">'+a.status+'</span><span class="assoc-open">VER ›</span></div>';
   }).join("");
 }
 function openAdminDrawer(){
@@ -2695,6 +2867,67 @@ function logoutAdmin(){
   toast("Sessão administrativa encerrada.");
   restart();
 }
+function parseMoneyAdmin(value){
+  var v = String(value || "").trim().replace(/R\$\s?/g, "").replace(/\./g, "").replace(/,/g, ".");
+  var n = parseFloat(v);
+  return isNaN(n) ? 0 : n;
+}
+function formatMoneyAdmin(value){
+  return Number(value || 0).toLocaleString("pt-BR", {style:"currency", currency:"BRL"});
+}
+function calcularMargemAdmin(){
+  var vinc = document.getElementById("fVinculo").value;
+  /* Simulação administrativa: margem aleatória entre R$ 20,00 e R$ 100,00. */
+  var margem = Math.floor(Math.random() * 81) + 20;
+  document.getElementById("adminMarginValue").textContent = formatMoneyAdmin(margem);
+  document.getElementById("marginCalcLabel").textContent = "Margem disponível calculada";
+  document.getElementById("marginCalcNote").textContent = vinc === "Estadual" ? "Servidor estadual: somente o Plano R$ 79,00/mês está disponível. A contratação depende da margem calculada." : "Margem calculada para este cadastro. Os planos serão liberados conforme o valor disponível.";
+  atualizarPlanosAdmin(margem, vinc);
+  return margem;
+}
+function atualizarPlanosAdmin(margem, vinc){
+  document.querySelectorAll(".admin-plan-option").forEach(function(label){
+    var input = label.querySelector("input");
+    var valor = Number(input.getAttribute("data-value"));
+    var permitido = valor <= margem && (vinc !== "Estadual" || valor === 79);
+    input.disabled = !permitido;
+    label.style.opacity = permitido ? "1" : ".48";
+    label.style.cursor = permitido ? "pointer" : "not-allowed";
+  });
+  var atual = document.querySelector('input[name="fPlano"]:checked');
+  if(!atual || atual.disabled){
+    var primeira = Array.from(document.querySelectorAll('input[name="fPlano"]')).find(function(i){return !i.disabled;});
+    document.querySelectorAll('input[name="fPlano"]').forEach(function(i){i.checked=false;});
+    if(primeira) primeira.checked=true;
+  }
+}
+function openAdminDetail(index){
+  var a = associadosDemo[index];
+  if(!a) return;
+  var ini = a.nome.split(" ").map(function(n){return n[0]}).join("").substring(0,2).toUpperCase();
+  document.getElementById("detailAvatar").textContent = ini;
+  document.getElementById("detailName").textContent = a.nome;
+  document.getElementById("detailVinculo").textContent = a.vinculo + " · " + a.local;
+  document.getElementById("detailCpf").textContent = a.cpf;
+  document.getElementById("detailMatricula").textContent = a.matricula;
+  document.getElementById("detailOrgao").textContent = a.orgao;
+  document.getElementById("detailCargo").textContent = a.cargo;
+  document.getElementById("detailCel").textContent = a.cel;
+  document.getElementById("detailEmail").textContent = a.email;
+  document.getElementById("detailMargin").textContent = formatMoneyAdmin(a.margem);
+  var status = document.getElementById("detailStatus");
+  status.textContent = a.status;
+  status.className = "status-pill " + (a.status === "INADIMPLENTE" ? "status-bad" : "status-ok");
+  document.getElementById("detailMonthly").textContent = formatMoneyAdmin(a.mensalidade) + "/mês";
+  document.getElementById("detailDue").textContent = a.vencimento;
+  document.getElementById("detailPlan").textContent = a.plano;
+  document.getElementById("detailPlanSince").textContent = "Desde " + a.desde;
+  document.getElementById("detailCadastro").textContent = "Ativo";
+  document.getElementById("detailTermo").textContent = "Assinado";
+  document.getElementById("detailObs").textContent = a.obs;
+  document.getElementById("adminDetailOverlay").classList.add("show");
+}
+function closeAdminDetail(){ document.getElementById("adminDetailOverlay").classList.remove("show"); }
 function salvarFicha(){
   var nome = document.getElementById("fNome").value.trim();
   var cpf = document.getElementById("fCpf").value.trim();
@@ -2703,14 +2936,34 @@ function salvarFicha(){
   if(!document.getElementById("fTermo").checked || !document.getElementById("fDesconto").checked){
     toast("Confirme o termo e a autorização de desconto."); return;
   }
+  var margemTexto = document.getElementById("adminMarginValue").textContent;
+  if(margemTexto === "R$ 0,00" || document.getElementById("marginCalcLabel").textContent === "Ainda não calculada"){ toast("Calcule a margem antes de salvar o cadastro."); return; }
+  var margem = parseMoneyAdmin(margemTexto);
   var vinc = document.getElementById("fVinculo").value;
+  var planoInput = document.querySelector('input[name="fPlano"]:checked');
+  if(!planoInput){ toast("Calcule a margem e selecione um plano disponível."); return; }
+  var planoValor = Number(planoInput.getAttribute("data-value"));
+  if(vinc === "Estadual" && planoValor !== 79){ toast("Servidor estadual possui somente o Plano de R$ 79,00/mês."); return; }
+  if(planoValor > margem){ toast("A margem disponível não comporta o plano selecionado."); return; }
   var cidade = document.getElementById("fCidade").value.trim() || "Bahia";
-  associadosDemo.unshift([nome, vinc + " · " + cidade]);
+  associadosDemo.unshift({
+    nome:nome, vinculo:vinc, local:cidade, cpf:cpf, matricula:mat,
+    orgao:document.getElementById("fOrgao").value.trim() || "Não informado",
+    cargo:document.getElementById("fCargo").value.trim() || "Não informado",
+    cel:document.getElementById("fCel").value.trim() || "Não informado",
+    email:document.getElementById("fEmail").value.trim() || "Não informado",
+    margem:margem, plano:planoInput.value, desde:new Date().toLocaleDateString("pt-BR"),
+    status:"ADIMPLENTE", mensalidade:planoValor, vencimento:"10/09/2026", obs:"Cadastro realizado pelo painel administrativo."
+  });
   totalAssociados++;
   renderAdminStats();
   ["fNome","fNasc","fCpf","fRg","fCel","fEmail","fOrgao","fMatricula","fCargo","fLocal","fEnd","fNum","fComp","fBairro","fCidade","fCep","fConsultor"].forEach(function(id){document.getElementById(id).value=""});
   document.getElementById("fTermo").checked = false;
   document.getElementById("fDesconto").checked = false;
+  document.getElementById("adminMarginValue").textContent = "R$ 0,00";
+  document.getElementById("marginCalcLabel").textContent = "Ainda não calculada";
+  document.getElementById("marginCalcNote").textContent = "Preencha a remuneração líquida e os descontos consignados para simular a margem antes de escolher o plano.";
+  atualizarPlanosAdmin(0, "Municipal");
   switchAdminPane("adm-lista", document.getElementById("adm-menu-lista"));
   toast("Associado cadastrado com sucesso!");
 }
