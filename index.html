@@ -1,0 +1,2922 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ajubahia | Conecta+ (Modo Celular)</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blue:#07549a;
+  --blue-light:#0072ff;
+  --blue-accent:#0284c7;
+  --navy:#031a2e;
+  --red:#df252d;
+  --red2:#f0443b;
+  --red-dark:#a80f16;
+  --white:#fff;
+  --green:#10b981;
+  --gray-bg:#f8fafc;
+  --gray-border:#e2e8f0;
+  --text-dark:#0f172a;
+  --text-muted:#64748b;
+  --glass-bg: rgba(255, 255, 255, 0.08);
+  --glass-border: rgba(255, 255, 255, 0.18);
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: #060b11;
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px 10px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Moldura do Celular */
+.phone-container {
+  position: relative;
+  width: 380px;
+  height: 800px;
+  background: #000000;
+  border-radius: 52px;
+  padding: 12px;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85), 0 0 0 3px #1e293b, 0 0 15px rgba(223, 37, 45, 0.3);
+}
+
+/* Dynamic Island */
+.phone-notch {
+  position: absolute;
+  top: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 115px;
+  height: 26px;
+  background: #000;
+  border-radius: 20px;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 12px;
+}
+.phone-notch::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  background: #0d1829;
+  border-radius: 50%;
+}
+
+/* Tela Interna do Celular */
+.phone-screen {
+  width: 100%;
+  height: 100%;
+  border-radius: 40px;
+  overflow: hidden;
+  position: relative;
+  background: var(--navy);
+}
+
+.app {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: linear-gradient(145deg, #020d18 0%, #05233f 50%, #071524 100%);
+}
+
+.app-bg-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+.glow-1 {
+  position: absolute;
+  top: -10%; right: -10%;
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, rgba(2, 132, 199, 0.35) 0%, transparent 70%);
+  filter: blur(55px);
+  animation: pulseGlow 7s ease-in-out infinite alternate;
+}
+.glow-2 {
+  position: absolute;
+  bottom: -5%; left: -10%;
+  width: 320px; height: 320px;
+  background: radial-gradient(circle, rgba(223, 37, 45, 0.35) 0%, transparent 70%);
+  filter: blur(55px);
+  animation: pulseGlow 9s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes pulseGlow{
+  0%{transform:scale(1) translate(0, 0);}
+  100%{transform:scale(1.25) translate(12px, -12px);}
+}
+
+header {
+  position: absolute;
+  z-index: 20;
+  top: 0; left: 0; right: 0;
+  height: 80px;
+  padding: 38px 18px 0;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(180deg, rgba(2,13,24,0.92) 0%, transparent 100%);
+  backdrop-filter: blur(6px);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.flag {
+  width: 34px;
+  height: 22px;
+  position: relative;
+  overflow: hidden;
+  transform: skewY(-6deg);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+  border-radius: 2px;
+}
+.flag:before {
+  content: "";
+  position: absolute;
+  inset: 2px 0;
+  background: repeating-linear-gradient(to bottom, var(--red2) 0 3px, #fff 3px 6px);
+}
+.flag:after {
+  content: "";
+  position: absolute;
+  left: 1px; top: 3px;
+  width: 12px; height: 12px;
+  background: var(--blue);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+.brand-text {
+  font-weight: 900;
+  font-size: 20px;
+  letter-spacing: -0.8px;
+  line-height: .9;
+}
+.brand-text .aju { color: #fff }
+.brand-text .bahia { color: var(--red2) }
+.brand-sub {
+  display: block;
+  font-size: 7px;
+  letter-spacing: .5px;
+  color: #a5c2d9;
+  margin-top: 3px;
+  font-weight: 700;
+}
+
+.hero { position: absolute; inset: 0; z-index: 2; cursor: pointer }
+.slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.7s cubic-bezier(0.25, 1, 0.5, 1);
+  transform: scale(0.95) translateY(10px);
+}
+.slide.active {
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1) translateY(0);
+}
+.content {
+  position: absolute;
+  z-index: 5;
+  left: 16px; right: 16px;
+  top: 86px;
+  padding: 16px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.content:hover {
+  border-color: rgba(223, 37, 45, 0.4);
+  transform: translateY(-2px);
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border: 1px solid rgba(223, 37, 45, 0.4);
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(223, 37, 45, 0.25), rgba(255,255,255,.05));
+  backdrop-filter: blur(10px);
+  font-size: 9px;
+  font-weight: 900;
+  margin-bottom: 10px;
+  letter-spacing: .8px;
+  text-transform: uppercase;
+  color: #f87171;
+}
+
+.slide.active .tag { animation: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both; }
+.slide.active .slide-header { animation: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both; }
+.slide.active .desc { animation: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both; }
+.slide.active .benefits { animation: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.4s both; }
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.slide-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.slide-icon-badge {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.25), rgba(255,255,255,0.05));
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(16px);
+  display: grid;
+  place-items: center;
+  padding: 7px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+  animation: floatIcon 4s ease-in-out infinite alternate;
+}
+@keyframes floatIcon {
+  0%{ transform: translateY(0) rotate(0deg); }
+  100%{ transform: translateY(-5px) rotate(3deg); }
+}
+.slide-icon-badge svg { width: 100%; height: 100%; }
+
+h1 {
+  font-size: 20px;
+  line-height: 1.15;
+  letter-spacing: -0.4px;
+  font-weight: 900;
+}
+
+.desc {
+  color: #d4e4f2;
+  font-size: 11.5px;
+  line-height: 1.45;
+  margin-bottom: 12px;
+  font-weight: 400;
+}
+.benefits {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 7px;
+}
+.benefit {
+  position: relative;
+  min-height: 34px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 9px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,.14);
+  background: linear-gradient(140deg, rgba(255,255,255,.10), rgba(8, 41, 71, 0.55));
+  backdrop-filter: blur(10px);
+  font-size: 9.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  overflow: hidden;
+  transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+.benefit:hover {
+  transform: translateY(-2px);
+  border-color: rgba(240, 68, 59, .45);
+  box-shadow: 0 8px 18px rgba(0,0,0,.28);
+}
+.benefit .b-ico {
+  flex: 0 0 20px;
+  width: 20px; height: 20px;
+  display: grid;
+  place-items: center;
+  border-radius: 7px;
+  background: linear-gradient(135deg, rgba(240,68,59,.9), rgba(168,15,22,.85));
+  box-shadow: 0 3px 8px rgba(223, 37, 45, 0.35);
+}
+.benefit .b-ico svg { width: 12px; height: 12px; stroke: #fff; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+.hero-actions-panel {
+  position: absolute;
+  z-index: 30;
+  left: 16px; right: 16px;
+  bottom: 50px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.btn-hero-action {
+  position: relative;
+  width: 100%;
+  padding: 13px 18px;
+  border-radius: 16px;
+  font-size: 14px;
+  font-weight: 900;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: none;
+  letter-spacing: 0.5px;
+  overflow: hidden;
+}
+
+.btn-hero-action::before {
+  content: "";
+  position: absolute;
+  top: 0; left: -100%;
+  width: 60%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+  transform: skewX(-20deg);
+  transition: 0.5s;
+}
+
+.btn-hero-action:hover::before,
+.btn-hero-action:active::before {
+  left: 120%;
+  transition: 0.7s;
+}
+
+.btn-hero-action:active {
+  transform: scale(0.97);
+}
+
+.btn-hero-action.btn-join {
+  background: linear-gradient(135deg, var(--red2) 0%, var(--red) 50%, var(--red-dark) 100%);
+  color: #ffffff;
+  box-shadow: 0 8px 25px rgba(223, 37, 45, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  animation: pulseButton 3s infinite ease-in-out;
+}
+
+@keyframes pulseButton {
+  0%, 100% { box-shadow: 0 8px 22px rgba(223, 37, 45, 0.45); }
+  50% { box-shadow: 0 10px 30px rgba(239, 68, 68, 0.7); }
+}
+
+.btn-hero-action.btn-login {
+  background: rgba(255, 255, 255, 0.08);
+  color: #cbd5e1;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+}
+
+.btn-hero-action.btn-login:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.btn-hero-action .btn-text-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.btn-hero-action .btn-subtext {
+  font-size: 10px;
+  font-weight: 700;
+  opacity: 0.85;
+}
+
+.btn-hero-action .btn-arrow {
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+}
+.btn-login .btn-arrow { background: rgba(255, 255, 255, 0.1); color: #cbd5e1; }
+
+.bottom {
+  position: absolute;
+  z-index: 30;
+  left: 0; right: 0; bottom: 0;
+  padding: 8px 16px 12px;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(0deg, rgba(2,13,24,0.95) 0%, transparent 100%);
+}
+.bottom-note {
+  font-size: 9px;
+  color: #94a3b8;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 600;
+}
+.bottom-note:before {
+  content: "ℹ";
+  display: inline-grid;
+  place-items: center;
+  width: 13px; height: 13px;
+  border-radius: 50%;
+  background: rgba(223, 37, 45, 0.3);
+  font-size: 8px;
+  color: #f87171;
+}
+.dots { display: flex; align-items: center; justify-content: center; gap: 6px }
+.dot {
+  width: 6px; height: 6px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.25);
+  cursor: pointer;
+  transition: all 0.35s ease;
+}
+.dot.active {
+  width: 22px;
+  border-radius: 10px;
+  background: var(--red2);
+  box-shadow: 0 0 8px rgba(223, 37, 45, 0.8);
+}
+
+.overlay {
+  position: absolute;
+  z-index: 999;
+  inset: 0;
+  display: none;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 68px 16px 16px;
+  background: rgba(2,13,24,0.85);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.overlay.show {
+  display: flex;
+  opacity: 1;
+}
+.modal {
+  width: 100%;
+  max-height: 84%;
+  overflow-y: auto;
+  position: relative;
+  padding: 22px 18px;
+  border-radius: 24px;
+  background: #ffffff;
+  color: #0f172a;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+  transform: scale(0.95) translateY(-10px);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  border-top: 4px solid var(--red2);
+}
+.overlay.show .modal {
+  transform: scale(1) translateY(0);
+}
+
+.close {
+  position: absolute;
+  top: 16px; right: 16px;
+  width: 32px; height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: #fee2e2;
+  color: var(--red-dark);
+  font-size: 18px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  font-weight: bold;
+}
+
+.modal-tag {
+  color: var(--red2);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .8px;
+  text-transform: uppercase;
+}
+.modal h2 { color: var(--navy); font-size: 18px; margin: 4px 30px 8px 0; font-weight: 900; }
+.modal p { color: #475569; font-size: 11.5px; line-height: 1.45; margin-bottom: 12px }
+
+.modal-detail-box {
+  background: #f0f9ff;
+  border: 1px solid #bae6fd;
+  border-radius: 14px;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+.modal-detail-title {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--blue);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.modal-detail-list {
+  list-style: none;
+  padding: 0;
+}
+.modal-detail-list li {
+  font-size: 11px;
+  color: #334155;
+  padding: 3px 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.modal-detail-list li::before {
+  content: "•";
+  color: var(--blue-accent);
+  font-weight: bold;
+}
+
+.modal .cta {
+  width: 100%;
+  border: 0;
+  padding: 13px;
+  border-radius: 12px;
+  color: #fff;
+  background: linear-gradient(135deg, var(--red2) 0%, var(--red) 50%, var(--red-dark) 100%);
+  font-size: 13px;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(223, 37, 45, 0.35);
+  transition: all 0.2s ease;
+}
+.modal .cta:hover {
+  filter: brightness(1.08);
+}
+.modal .cta:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+  filter: none;
+}
+
+.btn-secondary {
+  width: 100%;
+  border: 2px solid #fca5a5;
+  padding: 10px;
+  border-radius: 10px;
+  color: var(--red-dark);
+  background: #fef2f2;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  margin-bottom: 10px;
+  transition: background 0.2s;
+}
+.btn-secondary:hover {
+  background: #fee2e2;
+}
+
+.modal-actions { display: flex; gap: 8px; margin-top: 10px }
+.modal-actions .btn-back {
+  flex: 1; border: 2px solid #e2e8f0; padding: 12px; border-radius: 12px; color: #0f172a; background: #f8fafc; font-size: 11.5px; font-weight: 800; cursor: pointer;
+}
+.modal-actions .cta { flex: 1.5 }
+
+.form-group { margin-bottom: 10px; display: flex; flex-direction: column; gap: 4px }
+.form-group label { font-size: 10.5px; font-weight: 800; color: #0f172a }
+.form-group select, .form-group input {
+  width: 100%; padding: 9px 11px; border-radius: 10px; border: 2px solid #e2e8f0; font-size: 11.5px; color: #0f172a; outline: none; background: #f8fafc;
+  transition: border-color 0.2s;
+}
+.form-group select:focus, .form-group input:focus {
+  border-color: var(--blue-accent);
+}
+
+.form-group input[type="text"], 
+#loginCpf, #login2FACode, #cpfServidor, #contatoSeguranca, 
+#codigoVerificacao, #cpfServidorConf, #matriculaConf, 
+#contatoServidorConf, #newLoginCpf {
+  color: var(--blue-accent) !important;
+  font-weight: 700;
+}
+
+.form-group input:disabled, .form-group select:disabled {
+  background-color: #f1f5f9;
+  color: #64748b;
+  cursor: not-allowed;
+  border-color: #cbd5e1;
+}
+
+.password-input-wrapper { position: relative; display: flex; align-items: center }
+.password-input-wrapper input { padding-right: 40px }
+.toggle-password { position: absolute; right: 10px; background: none; border: none; cursor: pointer; font-size: 15px; color: #64748b; }
+
+.margin-box { background: linear-gradient(135deg, #f0f9ff, #e0f2fe); border: 2px solid #38bdf8; border-radius: 12px; padding: 10px; text-align: center; margin-bottom: 12px }
+.margin-box h3 { color: #0369a1; font-size: 10px; letter-spacing: .5px; margin-bottom: 2px; font-weight: 900; text-transform: uppercase; }
+
+.margin-box .amount { color: var(--blue-accent) !important; font-size: 22px; font-weight: 900 }
+
+.plans-grid { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px }
+.plan-card {
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  background: #f8fafc;
+  transition: all 0.2s ease;
+}
+.plan-card.selected {
+  border-color: var(--red2);
+  background: #fef2f2;
+}
+.plan-card.disabled {
+  opacity: 0.5;
+  background-color: #f1f5f9;
+  cursor: not-allowed;
+  border-color: #e2e8f0;
+}
+.plan-info { display: flex; flex-direction: column; gap: 2px }
+.plan-title { font-weight: 800; font-size: 12px; color: #0f172a }
+.plan-sub { font-size: 9.5px; color: #64748b; font-weight: 600; }
+
+.plan-price { font-weight: 900; font-size: 14px; color: var(--blue-accent) !important; margin-top: 2px }
+
+.terms-box { display: none; height: 100px; overflow-y: auto; border: 2px solid #e2e8f0; border-radius: 10px; padding: 8px 10px; font-size: 10px; color: #64748b; line-height: 1.4; background: #f8fafc; margin-bottom: 10px }
+.terms-box.show { display: block; }
+
+.checkbox-group { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 8px; font-size: 10.5px; color: #0f172a; font-weight: 600; cursor: pointer }
+.checkbox-group input[type="checkbox"] { width: 15px; height: 15px; margin-top: 1px; accent-color: var(--red2) }
+.success-icon { width: 55px; height: 55px; border-radius: 50%; background: #fee2e2; color: var(--red2); display: grid; place-items: center; font-size: 28px; margin: 0 auto 12px; font-weight: 900; }
+
+/* LAYOUT DASHBOARD / PORTAL DO USUÁRIO */
+.dash-layout { position: absolute; inset: 0; z-index: 200; background: var(--gray-bg); color: var(--text-dark); display: none; flex-direction: column; overflow-y: auto }
+.dash-layout.show { display: flex }
+
+/* NOVO CABEÇALHO DO DASHBOARD COM BOTÃO HAMBÚRGUER */
+.dash-header-bar {
+  background: linear-gradient(180deg, var(--navy) 0%, #010d18 100%);
+  color: #fff;
+  padding: 38px 16px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.btn-hamburger {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.btn-hamburger:active {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* MENU LATERAL SLIDE (DRAWER) */
+.drawer-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(2, 13, 24, 0.75);
+  backdrop-filter: blur(4px);
+  z-index: 600;
+  display: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.drawer-overlay.show {
+  display: block;
+  opacity: 1;
+}
+
+.side-drawer {
+  position: absolute;
+  top: 0; left: -80%;
+  width: 75%; height: 100%;
+  background: linear-gradient(180deg, var(--navy) 0%, #010d18 100%);
+  z-index: 601;
+  transition: left 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  padding: 42px 18px 20px;
+  box-shadow: 8px 0 30px rgba(0, 0, 0, 0.6);
+  display: flex;
+  flex-direction: column;
+}
+.side-drawer.open {
+  left: 0;
+}
+
+.drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.drawer-close {
+  background: rgba(255,255,255,0.1);
+  border: none;
+  color: #fff;
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.drawer-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+.drawer-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  color: #cbd5e1;
+  font-weight: 700;
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid transparent;
+}
+.drawer-item:hover, .drawer-item.active {
+  background: linear-gradient(135deg, var(--red2), var(--red));
+  color: #fff;
+  border-color: rgba(255,255,255,0.2);
+}
+.drawer-item.logout {
+  margin-top: auto;
+  background: rgba(239, 68, 68, 0.15);
+  color: #f87171;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.dash-main { flex: 1; display: flex; flex-direction: column }
+.dash-user-badge { display: inline-block; padding: 2px 8px; border-radius: 12px; font-size: 9px; font-weight: 900; background: #fee2e2; color: var(--red-dark) }
+.dash-user-profile { display: flex; align-items: center; gap: 8px }
+.dash-avatar { width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg, var(--blue-accent), var(--blue)); color: #fff; display: grid; place-items: center; font-weight: 900; font-size: 12px; }
+.dash-content { padding: 16px }
+
+.tab-pane { display: none }
+.tab-pane.active { display: block; animation: fadeInUp .4s ease }
+.section-header { margin-bottom: 16px }
+.section-header h3 { font-size: 17px; color: var(--navy); font-weight: 900 }
+.section-header p { font-size: 11px; color: var(--text-muted); }
+
+/* ESTILOS DA PÁGINA DO USUÁRIO */
+.user-card-header {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+  border-radius: 20px;
+  padding: 14px;
+  color: #fff;
+  margin-bottom: 14px;
+  box-shadow: 0 8px 20px rgba(7, 84, 154, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+.user-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.user-info-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.user-avatar-lg {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--red2), var(--red));
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  font-size: 14px;
+  box-shadow: 0 4px 10px rgba(223, 37, 45, 0.4);
+}
+.user-info-group h4 {
+  font-size: 13px;
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 2px;
+}
+.user-status-tag {
+  font-size: 8.5px;
+  font-weight: 900;
+  background: rgba(16, 185, 129, 0.2);
+  color: #34d399;
+  padding: 2px 8px;
+  border-radius: 10px;
+  border: 1px solid rgba(52, 211, 153, 0.3);
+  letter-spacing: 0.5px;
+}
+.user-card-metrics {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.metric-lbl {
+  font-size: 9px;
+  color: #cbd5e1;
+  display: block;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.metric-val {
+  font-size: 15px;
+  font-weight: 900;
+  color: #38bdf8;
+}
+.btn-qr-caixa {
+  background: linear-gradient(135deg, var(--red2), var(--red));
+  color: #fff;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 10px;
+  font-weight: 900;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 4px 12px rgba(223, 37, 45, 0.4);
+  transition: transform 0.2s;
+}
+.btn-qr-caixa:active { transform: scale(0.96); }
+
+/* GRID DE BENEFÍCIOS DO SLIDE */
+.benefits-grid-box {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 16px 14px;
+  margin-bottom: 14px;
+  border: 1px solid var(--gray-border);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+}
+.grid-section-title {
+  font-size: 11px;
+  font-weight: 900;
+  color: var(--navy);
+  margin-bottom: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.user-benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px 6px;
+}
+.grid-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.grid-item:active { transform: scale(0.94); }
+.icon-circle {
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  background: #f8fafc;
+  border: 1px solid var(--gray-border);
+  display: grid;
+  place-items: center;
+  padding: 8px;
+  margin-bottom: 6px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
+}
+.icon-circle svg {
+  width: 100%;
+  height: 100%;
+}
+.grid-item span {
+  font-size: 8.5px;
+  font-weight: 800;
+  color: var(--navy);
+  line-height: 1.25;
+}
+
+/* NAVEGAÇÃO DE BENEFÍCIOS — baseada no fluxo do V4, mantendo o visual V3 */
+.grid-item {
+  position: relative;
+}
+.grid-item .benefit-type {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 4px;
+  padding: 2px 5px;
+  border-radius: 999px;
+  font-size: 6.5px;
+  line-height: 1;
+  font-weight: 900;
+  letter-spacing: .35px;
+  text-transform: uppercase;
+  color: #fff;
+  background: linear-gradient(135deg, var(--blue), var(--blue-accent));
+  opacity: .9;
+}
+.grid-item.internal-benefit .benefit-type {
+  background: linear-gradient(135deg, var(--red2), var(--red));
+}
+.grid-item.card-benefit .benefit-type {
+  background: linear-gradient(135deg, var(--blue), var(--blue-accent));
+}
+.grid-item:hover .icon-circle {
+  border-color: rgba(223,37,45,.45);
+  box-shadow: 0 6px 14px rgba(223,37,45,.16);
+  transform: translateY(-2px);
+}
+.grid-item .icon-circle {
+  transition: all .2s ease;
+}
+
+.dark-footer-module {
+  background: linear-gradient(145deg, var(--navy) 0%, #010d18 100%);
+  border-radius: 20px;
+  padding: 14px;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.promo-badge {
+  display: inline-block;
+  background: rgba(223, 37, 45, 0.25);
+  color: #f87171;
+  border: 1px solid rgba(223, 37, 45, 0.4);
+  font-size: 8px;
+  font-weight: 900;
+  padding: 2px 7px;
+  border-radius: 8px;
+  margin-bottom: 6px;
+}
+.promo-title {
+  font-size: 11.5px;
+  font-weight: 900;
+  color: #fff;
+  margin-bottom: 3px;
+}
+.promo-desc {
+  font-size: 10px;
+  color: #94a3b8;
+  margin-bottom: 12px;
+  line-height: 1.3;
+}
+.btn-whatsapp-suporte {
+  width: 100%;
+  background: #10b981;
+  color: #fff;
+  border: none;
+  padding: 10px;
+  border-radius: 10px;
+  font-size: 10.5px;
+  font-weight: 900;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+.toast { position: absolute; z-index: 9999; left: 50%; bottom: 20px; transform: translate(-50%,120px); padding: 10px 18px; border-radius: 12px; color: #fff; background: linear-gradient(135deg, var(--red2), var(--red)); box-shadow: 0 10px 25px rgba(223,37,45,0.4); transition: .35s ease; font-weight: 700; font-size: 11.5px; text-align: center; width: 85%; }
+.toast.show { transform: translate(-50%,0) }
+
+/* === APPS INTERNOS — experiência de tela própria inspirada no V4 === */
+.internal-app-layer{
+  position:absolute;
+  inset:0;
+  z-index:850;
+  background:linear-gradient(145deg,#020d18 0%,#05233f 52%,#071524 100%);
+  transform:translateX(100%);
+  transition:transform .28s ease;
+  overflow-y:auto;
+  display:flex;
+  flex-direction:column;
+}
+.internal-app-layer.show{transform:translateX(0)}
+.internal-app-header{
+  position:sticky;
+  top:0;
+  z-index:2;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:16px 15px;
+  background:rgba(3,26,46,.96);
+  border-bottom:1px solid rgba(255,255,255,.12);
+  backdrop-filter:blur(12px);
+}
+.internal-app-header h2{
+  font-size:14px;
+  font-weight:900;
+  letter-spacing:.2px;
+  color:#fff;
+}
+.internal-app-back{
+  width:34px;height:34px;border:0;border-radius:11px;
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;background:rgba(255,255,255,.08);cursor:pointer;
+}
+.internal-app-content{padding:18px 15px 28px;display:flex;flex-direction:column;gap:13px}
+.internal-app-hero{
+  padding:18px;border-radius:18px;
+  background:linear-gradient(135deg,rgba(7,84,154,.95),rgba(2,132,199,.78));
+  border:1px solid rgba(255,255,255,.14);
+  box-shadow:0 14px 30px rgba(0,0,0,.22);
+}
+.internal-app-hero .app-icon{
+  width:48px;height:48px;border-radius:15px;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(255,255,255,.14);margin-bottom:12px;
+}
+.internal-app-hero h3{font-size:17px;font-weight:900;margin-bottom:5px}
+.internal-app-hero p{font-size:10px;line-height:1.5;color:rgba(255,255,255,.82)}
+.internal-app-card{
+  background:rgba(255,255,255,.96);
+  color:var(--text-dark);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:16px;padding:15px;
+}
+.internal-app-card h4{font-size:12px;font-weight:900;color:var(--navy);margin-bottom:6px}
+.internal-app-card p{font-size:10px;line-height:1.5;color:var(--text-muted)}
+.internal-app-action{
+  width:100%;border:0;border-radius:12px;padding:12px;
+  margin-top:10px;background:linear-gradient(135deg,var(--red2),var(--red));
+  color:#fff;font-size:10px;font-weight:900;cursor:pointer;
+}
+.internal-app-action.secondary{background:linear-gradient(135deg,var(--blue),var(--blue-accent))}
+.internal-app-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.internal-app-stat{
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:14px;padding:12px;color:#fff;
+}
+.internal-app-stat small{display:block;color:#9fb3c7;font-size:8px;font-weight:800;text-transform:uppercase}
+.internal-app-stat strong{display:block;margin-top:5px;font-size:14px}
+
+
+/* ====== ÁREA ADMINISTRATIVA ====== */
+.btn-admin-login{display:flex;align-items:center;justify-content:center;gap:6px;width:auto;margin:14px auto 0;padding:6px 10px;border:none;background:transparent;color:#94a3b8;font-weight:700;font-size:10px;letter-spacing:.3px;cursor:pointer;opacity:.75;transition:.25s;border-bottom:1px solid transparent}
+.btn-admin-login:hover{color:var(--blue);opacity:1;border-bottom-color:rgba(7,84,154,.35)}
+.btn-admin-login svg{width:11px;height:11px}
+.admin-layout{position:absolute;inset:0;z-index:260;background:#eef2f7;color:var(--text-dark);display:none;flex-direction:column;overflow:hidden}
+.admin-layout.show{display:flex}
+.admin-header{display:flex;align-items:center;gap:10px;padding:38px 14px 12px;background:linear-gradient(135deg,#031a2e,#07549a);color:#fff;box-shadow:0 6px 18px rgba(3,26,46,.35);z-index:5}
+.admin-header .btn-hamburger{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);color:#fff;width:34px;height:34px;border-radius:10px;font-size:16px;cursor:pointer}
+.admin-title{font-size:13px;font-weight:900;line-height:1.1}
+.admin-title small{display:block;font-size:8px;letter-spacing:1px;color:#a5c2d9;font-weight:800;margin-top:2px}
+.admin-avatar{margin-left:auto;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--red2),var(--red));display:grid;place-items:center;font-size:11px;font-weight:900}
+.admin-drawer{position:absolute;top:0;bottom:0;left:0;width:250px;background:#031a2e;color:#fff;transform:translateX(-102%);transition:transform .32s cubic-bezier(.16,1,.3,1);z-index:20;padding:38px 14px 18px;display:flex;flex-direction:column;gap:6px;box-shadow:8px 0 30px rgba(0,0,0,.45)}
+.admin-drawer.show{transform:translateX(0)}
+.admin-drawer .drawer-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.admin-drawer .drawer-close{background:none;border:none;color:#94a3b8;font-size:15px;cursor:pointer}
+.admin-item{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;font-size:12.5px;font-weight:800;cursor:pointer;color:#cbd5e1;transition:.2s}
+.admin-item:hover{background:rgba(255,255,255,.07);color:#fff}
+.admin-item.active{background:linear-gradient(135deg,rgba(223,37,45,.85),rgba(168,15,22,.85));color:#fff}
+.admin-item.logout{margin-top:auto;color:#fca5a5}
+.admin-mask{position:absolute;inset:0;background:rgba(2,10,20,.55);backdrop-filter:blur(2px);z-index:15;opacity:0;visibility:hidden;transition:.3s}
+.admin-mask.show{opacity:1;visibility:visible}
+.admin-main{flex:1;overflow-y:auto;padding:14px 14px 30px}
+.admin-pane{display:none}
+.admin-pane.active{display:block;animation:fadeInUp .4s ease both}
+.stat-hero{background:linear-gradient(135deg,#07549a,#0284c7);border-radius:20px;padding:18px;color:#fff;box-shadow:0 12px 28px rgba(7,84,154,.35);position:relative;overflow:hidden}
+.stat-hero:after{content:"";position:absolute;right:-30px;top:-30px;width:130px;height:130px;background:radial-gradient(circle,rgba(223,37,45,.55),transparent 70%)}
+.stat-hero small{font-size:9px;letter-spacing:1.2px;font-weight:900;color:#cfe6f8;text-transform:uppercase}
+.stat-hero .big{font-size:44px;font-weight:900;letter-spacing:-2px;line-height:1;margin:6px 0}
+.stat-hero p{font-size:10.5px;color:#dbeafe}
+.stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+.stat-card{background:#fff;border:1px solid var(--gray-border);border-radius:16px;padding:12px;box-shadow:0 6px 16px rgba(15,23,42,.06)}
+.stat-card small{font-size:9px;font-weight:800;color:var(--text-muted);text-transform:uppercase;letter-spacing:.6px}
+.stat-card strong{display:block;font-size:20px;font-weight:900;color:var(--navy);margin-top:4px}
+.admin-section-title{font-size:12px;font-weight:900;color:var(--navy);margin:16px 0 8px;text-transform:uppercase;letter-spacing:.8px}
+.admin-card{background:#fff;border:1px solid var(--gray-border);border-radius:18px;padding:14px;box-shadow:0 8px 20px rgba(15,23,42,.06);margin-bottom:12px}
+.assoc-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px dashed var(--gray-border)}
+.assoc-row:last-child{border-bottom:none}
+.assoc-av{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#07549a,#0284c7);color:#fff;display:grid;place-items:center;font-size:10px;font-weight:900}
+.assoc-row div strong{display:block;font-size:11.5px;color:var(--navy)}
+.assoc-row div small{font-size:9.5px;color:var(--text-muted)}
+.assoc-tag{margin-left:auto;font-size:8.5px;font-weight:900;padding:3px 8px;border-radius:999px;background:rgba(16,185,129,.14);color:#047857}
+.ficha-legend{font-size:9.5px;font-weight:900;letter-spacing:.8px;text-transform:uppercase;color:var(--red);margin:4px 0 10px;display:flex;align-items:center;gap:6px}
+.ficha-legend:before{content:"";width:16px;height:2px;background:var(--red);border-radius:2px}
+.ficha-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.ficha-grid .full{grid-column:1/-1}
+.ficha-field label{display:block;font-size:9.5px;font-weight:800;color:var(--text-muted);text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px}
+.ficha-field input,.ficha-field select{width:100%;padding:9px 10px;border-radius:10px;border:1px solid var(--gray-border);background:#f8fafc;font-size:11.5px;color:var(--navy);font-family:inherit}
+.ficha-field input:focus,.ficha-field select:focus{outline:none;border-color:var(--blue-accent);background:#fff}
+.plan-pick{display:grid;gap:8px;margin-top:6px}
+.plan-pick label{display:flex;align-items:center;gap:8px;padding:10px;border:1px solid var(--gray-border);border-radius:12px;font-size:11px;font-weight:800;color:var(--navy);background:#f8fafc;cursor:pointer}
+.plan-pick input{accent-color:var(--red)}
+.termo-box{max-height:110px;overflow-y:auto;font-size:9.5px;line-height:1.5;color:#475569;background:#f8fafc;border:1px solid var(--gray-border);border-radius:12px;padding:10px;margin-top:8px}
+.check-line{display:flex;align-items:flex-start;gap:8px;font-size:10px;font-weight:700;color:var(--navy);margin-top:10px}
+.check-line input{accent-color:var(--red);margin-top:2px}
+.btn-admin-save{width:100%;margin-top:14px;padding:13px;border:none;border-radius:14px;background:linear-gradient(135deg,var(--red2),var(--red-dark));color:#fff;font-weight:900;font-size:13px;letter-spacing:.6px;cursor:pointer;box-shadow:0 10px 24px rgba(223,37,45,.35)}
+.btn-admin-save:active{transform:scale(.98)}
+
+
+/* ====== REFINO VISUAL (acabamento premium) ====== */
+.content{
+  background: linear-gradient(155deg, rgba(255,255,255,.13), rgba(255,255,255,.05));
+  border: 1px solid rgba(255,255,255,.16);
+  box-shadow: 0 18px 40px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.22);
+  overflow: hidden;
+}
+.content::after{
+  content:"";
+  position:absolute; inset:0;
+  background: radial-gradient(120% 60% at 0% 0%, rgba(255,255,255,.16), transparent 60%);
+  pointer-events:none;
+}
+.slide-icon-badge{
+  box-shadow: 0 10px 22px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.35);
+}
+h1{ text-shadow: 0 2px 12px rgba(0,0,0,.35); }
+.tag{ box-shadow: 0 4px 12px rgba(223,37,45,.22); }
+
+.icon-circle{
+  background: linear-gradient(160deg,#ffffff,#eef4fa);
+  box-shadow: 0 6px 14px rgba(3,26,46,.08), inset 0 1px 0 #fff;
+}
+.grid-item:hover .icon-circle{
+  border-color: rgba(2,132,199,.4);
+  box-shadow: 0 10px 20px rgba(2,132,199,.18);
+}
+.benefits-grid-box{
+  box-shadow: 0 10px 26px rgba(3,26,46,.06);
+}
+.modal{ border-radius:26px; box-shadow: 0 24px 60px rgba(0,0,0,.55); }
+.dot{ box-shadow: 0 0 0 1px rgba(255,255,255,.08) inset; }
+
+@media (prefers-reduced-motion: reduce){
+  *{ animation-duration:.01ms !important; transition-duration:.01ms !important; }
+}
+</style>
+</head>
+<body>
+
+<div class="phone-container">
+  <div class="phone-notch"></div>
+  <div class="phone-screen">
+
+    <div class="app">
+      <div class="app-bg-glow">
+        <div class="glow-1"></div>
+        <div class="glow-2"></div>
+      </div>
+
+      <header>
+        <div class="brand">
+          <div class="flag"></div>
+          <div>
+            <div class="brand-text"><span class="aju">AJU</span><span class="bahia">BAHIA</span></div>
+            <span class="brand-sub">CENTRO DE APOIO AO SERVIDOR PÚBLICO</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="hero" id="hero"></main>
+
+      <div class="hero-actions-panel">
+        <button class="btn-hero-action btn-join" onclick="openRegisterStep1()">
+          <div class="btn-text-group">
+            <span>ASSOCIE-SE AGORA</span>
+            <span class="btn-subtext">Quero me cadastrar</span>
+          </div>
+          <div class="btn-arrow">➔</div>
+        </button>
+        <button class="btn-hero-action btn-login" onclick="openLogin()">
+          <div class="btn-text-group">
+            <span>ÁREA DO ASSOCIADO</span>
+            <span class="btn-subtext">Já sou cadastrado / Fazer Login</span>
+          </div>
+          <div class="btn-arrow">➔</div>
+        </button>
+      </div>
+
+      <div class="bottom">
+        <div class="bottom-note">Toque nos cards para mais detalhes</div>
+        <div class="dots" id="dots"></div>
+      </div>
+    </div>
+
+    <!-- Modais Login -->
+    <div class="overlay" id="overlayLogin1">
+      <div class="modal">
+        <button class="close" onclick="closeLogin()">×</button>
+        <div class="modal-tag">ÁREA DO ASSOCIADO</div>
+        <h2>Acessar Conta</h2>
+        <p>Entre com seus dados cadastrados.</p>
+
+        <div class="form-group">
+          <label for="loginCpf">CPF do Servidor: *</label>
+          <input type="text" id="loginCpf" placeholder="000.000.000-00">
+        </div>
+
+        <div class="form-group">
+          <label for="loginSenha">Senha: *</label>
+          <div class="password-input-wrapper">
+            <input type="password" id="loginSenha" placeholder="Digite sua senha">
+            <button type="button" class="toggle-password" onclick="togglePasswordVisibility('loginSenha', this)">👁</button>
+          </div>
+        </div>
+
+        <button class="cta" onclick="goToLogin2()">ENTRAR</button>
+        <button class="btn-admin-login" onclick="openAdminLogin()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"/></svg>Acesso administrativo</button>
+      </div>
+    </div>
+
+    <div class="overlay" id="overlayLogin2">
+      <div class="modal">
+        <button class="close" onclick="closeLogin()">×</button>
+        <div class="modal-tag">SEGURANÇA</div>
+        <h2>Confirmação 2FA</h2>
+        <p style="font-weight:600; color:#0f172a;">Enviamos um código por SMS.</p>
+
+        <div class="form-group">
+          <input type="text" id="login2FACode" placeholder="• • • • • •" style="text-align: center; font-size: 20px; letter-spacing: 6px;">
+        </div>
+
+        <div class="resend-options">
+          <button type="button" class="resend-link" style="color:var(--blue-accent); background:none; border:none; font-weight:700; cursor:pointer;" onclick="toast('Código reenviado por SMS!')">Gerar outro código</button>
+        </div>
+
+        <div class="modal-actions" style="margin-top:15px;">
+          <button class="btn-back" onclick="goToLogin1From2()">VOLTAR</button>
+          <button class="cta" onclick="finishLogin()">CONFIRMAR</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- FLUXO DE CADASTRO -->
+    <div class="overlay" id="overlayReg1">
+      <div class="modal">
+        <button class="close" onclick="closeRegister()">×</button>
+        <div class="modal-tag">ETAPA 1/5 • IDENTIFICAÇÃO</div>
+        <h2>Validação de CPF</h2>
+        <p>Informe seu CPF e vínculo para iniciarmos o cadastro:</p>
+
+        <div class="form-group">
+          <label for="cpfServidor">CPF do Servidor: *</label>
+          <input type="text" id="cpfServidor" placeholder="000.000.000-00">
+        </div>
+
+        <div class="form-group">
+          <label for="tipoServidor">Você é servidor do: *</label>
+          <select id="tipoServidor" onchange="toggleMunicipioSelect()">
+            <option value="estado">Estado da Bahia</option>
+            <option value="municipio" selected>Município</option>
+          </select>
+        </div>
+
+        <div class="form-group" id="groupMunicipio" style="display: flex;">
+          <label for="selectMunicipio">Selecione o Município: *</label>
+          <select id="selectMunicipio">
+            <option value="">Selecione...</option>
+            <option value="Salvador" selected>Salvador</option>
+            <option value="Camaçari">Camaçari</option>
+            <option value="Simões Filho">Simões Filho</option>
+            <option value="Alagoinhas">Alagoinhas</option>
+          </select>
+        </div>
+
+        <button class="cta" onclick="goToStep2()">AVANÇAR ➔</button>
+      </div>
+    </div>
+
+    <div class="overlay" id="overlayReg2">
+      <div class="modal">
+        <button class="close" onclick="closeRegister()">×</button>
+        <div class="modal-tag">ETAPA 2/5 • SEGURANÇA</div>
+        <h2>Confirmação do Código</h2>
+        <p>Solicite e informe o código de verificação para validar seu contato:</p>
+
+        <div class="form-group">
+          <label for="tipoContatoSeguranca">Enviar código via: *</label>
+          <select id="tipoContatoSeguranca" onchange="updateContatoLabel()">
+            <option value="whatsapp">Telefone / WhatsApp</option>
+            <option value="email">E-mail</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label id="lblContatoSeguranca" for="contatoSeguranca">Número de Telefone / WhatsApp: *</label>
+          <input type="text" id="contatoSeguranca" placeholder="(71) 99999-9999">
+        </div>
+
+        <button type="button" class="btn-secondary" onclick="sendSecurityCode()">ENVIAR CÓDIGO</button>
+
+        <div class="form-group" style="margin-top: 6px;">
+          <label for="codigoVerificacao">Código de Confirmação: *</label>
+          <input type="text" id="codigoVerificacao" placeholder="• • • • • •" style="text-align: center; font-size: 18px; letter-spacing: 4px;">
+        </div>
+
+        <div class="modal-actions" style="margin-top: 10px;">
+          <button class="btn-back" onclick="goToStep1From2()">VOLTAR</button>
+          <button class="cta" onclick="goToStep3()">VALIDAR E AVANÇAR ➔</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="overlay" id="overlayReg3">
+      <div class="modal">
+        <button class="close" onclick="closeRegister()">×</button>
+        <div class="modal-tag">ETAPA 3/5 • CONFERÊNCIA DE DADOS</div>
+        <h2>Confirme seus Dados</h2>
+        <p>Verifique as informações abaixo e edite os campos se necessário:</p>
+
+        <div class="form-group">
+          <label for="cpfServidorConf">CPF do Servidor (Não editável):</label>
+          <input type="text" id="cpfServidorConf" disabled readonly>
+        </div>
+
+        <div class="form-group">
+          <label for="tipoServidorConf">Tipo de Servidor / Vínculo (Não editável):</label>
+          <input type="text" id="tipoServidorConf" disabled readonly>
+        </div>
+
+        <div class="form-group">
+          <label for="matriculaConf">Matrícula: *</label>
+          <input type="text" id="matriculaConf" placeholder="Digite sua matrícula">
+        </div>
+
+        <div class="form-group">
+          <label for="nomeServidorConf">Nome Completo: *</label>
+          <input type="text" id="nomeServidorConf" placeholder="Seu nome completo">
+        </div>
+
+        <div class="form-group">
+          <label for="enderecoServidorConf">Endereço Residencial:</label>
+          <input type="text" id="enderecoServidorConf" placeholder="Seu endereço completo">
+        </div>
+
+        <div class="form-group">
+          <label for="contatoServidorConf">Telefone / WhatsApp:</label>
+          <input type="text" id="contatoServidorConf" placeholder="(71) 99999-9999">
+        </div>
+
+        <div class="form-group">
+          <label for="emailServidorConf">E-mail:</label>
+          <input type="email" id="emailServidorConf" placeholder="seuemail@exemplo.com">
+        </div>
+
+        <div class="modal-actions" style="margin-top: 12px;">
+          <button class="btn-back" onclick="goToStep2From3()">VOLTAR</button>
+          <button class="cta" onclick="goToStep4()">CONFIRMAR DADOS ➔</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="overlay" id="overlayReg4">
+      <div class="modal">
+        <button class="close" onclick="closeRegister()">×</button>
+        <div class="modal-tag">ETAPA 4/5 • PLANOS & MARGEM</div>
+        <h2>Plano e Margem</h2>
+
+        <div class="margin-box">
+          <h3>MARGEM CALCULADA EM:</h3>
+          <div class="amount" id="calculatedMarginValue">R$ 65,00</div>
+        </div>
+
+        <label style="font-size:11px; font-weight:800; color:#0f172a; display:block; margin-bottom:6px;">Selecione seu plano:</label>
+        <div class="plans-grid" id="plansContainer"></div>
+
+        <button type="button" class="btn-secondary" onclick="toggleTermsBox()">📄 Ler Termos de Serviço</button>
+
+        <div class="terms-box" id="termsBox">
+          <b>REGULAMENTO DE ADESÃO AJUBAHIA</b><br>
+          1. O presente contrato estabelece a associação do servidor à AJUBAHIA.<br>
+          2. O associado declara a veracidade de todas as informações prestadas.<br>
+          3. O desconto do plano selecionado será processado em folha ou meio autorizado.<br>
+          4. A liberação definitiva ocorrerá após análise em até 48 horas úteis.
+        </div>
+
+        <label class="checkbox-group">
+          <input type="checkbox" id="checkTermos" onchange="validatePlanStep()">
+          <span>Li e concordo com os Termos de Serviço.</span>
+        </label>
+
+        <label class="checkbox-group">
+          <input type="checkbox" id="checkAssinatura" onchange="validatePlanStep()">
+          <span>Confirmo e solicito a assinatura deste serviço.</span>
+        </label>
+
+        <div class="modal-actions" style="margin-top:10px;">
+          <button class="btn-back" onclick="goToStep3From4()">VOLTAR</button>
+          <button class="cta" id="btnStep4Next" disabled onclick="goToStep5()">ASSINAR E AVANÇAR</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="overlay" id="overlayReg5">
+      <div class="modal">
+        <button class="close" onclick="closeRegister()">×</button>
+        <div class="modal-tag">ETAPA 5/5 • ACESSO</div>
+        <h2>Criação de Usuário</h2>
+        <p>Crie seus dados de acesso ao portal:</p>
+
+        <div class="form-group">
+          <label for="newNomeExibicao">Nome de Exibição: *</label>
+          <input type="text" id="newNomeExibicao" placeholder="Como deseja ser chamado">
+        </div>
+
+        <div class="form-group">
+          <label for="newLoginCpf">Login (CPF):</label>
+          <input type="text" id="newLoginCpf" disabled placeholder="000.000.000-00">
+        </div>
+
+        <div class="form-group">
+          <label for="newSenha">Senha: *</label>
+          <div class="password-input-wrapper">
+            <input type="password" id="newSenha" placeholder="Mínimo 8 caracteres">
+            <button type="button" class="toggle-password" onclick="togglePasswordVisibility('newSenha', this)">👁</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="confSenha">Confirmar Senha: *</label>
+          <div class="password-input-wrapper">
+            <input type="password" id="confSenha" placeholder="Confirme sua senha">
+            <button type="button" class="toggle-password" onclick="togglePasswordVisibility('confSenha', this)">👁</button>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button class="btn-back" onclick="goToStep4From5()">VOLTAR</button>
+          <button class="cta" onclick="finishRegister()">CONCLUIR CADASTRO</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="overlay" id="overlayRegSuccess">
+      <div class="modal" style="text-align: center;">
+        <button class="close" onclick="closeRegister()">×</button>
+        <div class="success-icon">✓</div>
+        <div class="modal-tag" style="margin-bottom: 4px;">CONTA CRIADA</div>
+        <h2>Cadastro Concluído!</h2>
+        <p style="font-size: 12px; color: #0f172a; line-height: 1.5; margin: 10px 0 18px;">
+          Sua conta foi criada com sucesso e passará por validação em até <b style="color:var(--blue-light);">48 horas úteis</b>.
+        </p>
+        <button class="cta" onclick="closeRegister(); finishLogin();">ACESSAR PORTAL</button>
+      </div>
+    </div>
+
+    <!-- Modal Detalhado dos Slides -->
+    <div class="overlay" id="overlayPropaganda">
+      <div class="modal">
+        <button class="close" onclick="closePropaganda()">✕</button>
+        <div class="modal-tag" id="mTag">DESTAQUE</div>
+        <h2 id="mTitle">Atendimento e benefícios</h2>
+        <p id="mText" style="font-size:12px; color:#334155; line-height:1.5;"></p>
+        
+        <div class="modal-detail-box">
+          <div class="modal-detail-title">Destaques e Vantagens</div>
+          <ul class="modal-detail-list" id="mHighlights"></ul>
+        </div>
+
+        <div class="modal-detail-box" style="background:#f0f9ff; border-color:#bae6fd;">
+          <div class="modal-detail-title" style="color:var(--blue);">Como Utilizar</div>
+          <p id="mHowToUse" style="font-size:10.5px; color:#0369a1; margin-bottom:0; line-height:1.4;"></p>
+        </div>
+
+        <button class="cta" style="margin-top:8px;" onclick="closePropaganda(); openRegisterStep1();">QUERO ME ASSOCIAR AGORA</button>
+      </div>
+    </div>
+
+    <!-- Modal de Validação QR Code -->
+    <div class="overlay" id="overlayQrCode">
+      <div class="modal" style="text-align:center;">
+        <button class="close" onclick="closeQrModal()">✕</button>
+        <div class="modal-tag">VALIDAÇÃO NO CAIXA</div>
+        <h2 style="margin-right:0;">AjuBahia Card</h2>
+        <p style="font-size:11px; color:#64748b; margin-bottom:12px;">Apresente este QR Code no caixa parceiro para validar seus descontos e vantagens.</p>
+        
+        <div style="background:#fff; border:2px dashed var(--blue-accent); padding:16px; border-radius:16px; display:inline-block; margin-bottom:12px;">
+          <svg width="130" height="130" viewBox="0 0 100 100">
+            <rect width="100" height="100" fill="#fff"/>
+            <path d="M0 0h35v35H0zM10 10h15v15H10zM65 0h35v35H65zM75 10h15v15H75zM0 65h35v35H0zM10 75h15v15H10zM45 10h10v15H45zM45 45h10v10H45zM65 45h20v10H65zM10 45h20v10H10zM45 65h15v20H45zM70 70h20v20H70z" fill="#031a2e"/>
+          </svg>
+        </div>
+        
+        <div style="font-size:14px; font-weight:900; color:var(--blue-accent); letter-spacing:2px; margin-bottom:12px;">
+          AJU-8842-2026
+        </div>
+        
+        <button class="cta" onclick="closeQrModal()">FECHAR</button>
+      </div>
+    </div>
+
+    <!-- Dashboard / Área do Usuário -->
+    
+      <!-- APPS INTERNOS: telas próprias no mesmo app, inspiradas na navegação do V4 -->
+      <section class="internal-app-layer" id="internalAppLayer">
+        <header class="internal-app-header">
+          <button class="internal-app-back" onclick="closeInternalApp()" aria-label="Voltar">←</button>
+          <h2 id="internalAppTitle">Benefício</h2>
+          <div style="width:34px"></div>
+        </header>
+        <div class="internal-app-content" id="internalAppContent"></div>
+      </section>
+
+<div class="dash-layout" id="dashboardView">
+      
+      <!-- Fundo de Overlay do Menu Lateral -->
+      <div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
+
+      <!-- Menu Lateral Deslizante (Side Drawer) -->
+      <aside class="side-drawer" id="sideDrawer">
+        <div class="drawer-header">
+          <div class="brand">
+            <div class="flag"></div>
+            <div>
+              <div class="brand-text"><span class="aju">AJU</span><span class="bahia">BAHIA</span></div>
+              <span class="brand-sub">PORTAL DO ASSOCIADO</span>
+            </div>
+          </div>
+          <button class="drawer-close" onclick="closeDrawer()">✕</button>
+        </div>
+
+        <nav class="drawer-menu">
+          <div class="drawer-item active" id="menu-home" onclick="switchTabDrawer('tab-home', this)">
+            <span>🏠</span> Página Inicial
+          </div>
+          <div class="drawer-item" id="menu-config" onclick="switchTabDrawer('tab-config', this)">
+            <span>⚙️</span> Configurações
+          </div>
+          <div class="drawer-item" id="menu-conta" onclick="switchTabDrawer('tab-conta', this)">
+            <span>👤</span> Minha Conta
+          </div>
+          <div class="drawer-item" id="menu-suporte" onclick="triggerSuporteDrawer()">
+            <span>💬</span> Suporte
+          </div>
+          <div class="drawer-item logout" onclick="logoutDashboard()">
+            <span>🚪</span> Sair da Conta
+          </div>
+        </nav>
+      </aside>
+
+      <!-- NOVO CABEÇALHO DO DASHBOARD (Sem barra superior estática antiga) -->
+      <header class="dash-header-bar">
+        <button class="btn-hamburger" onclick="openDrawer()">☰</button>
+        <div class="brand">
+          <div class="flag"></div>
+          <div>
+            <div class="brand-text"><span class="aju">AJU</span><span class="bahia">BAHIA</span></div>
+          </div>
+        </div>
+        <div class="dash-avatar" id="userAvatar">JS</div>
+      </header>
+
+      <main class="dash-main">
+        <div class="dash-content">
+          
+          <!-- PÁGINA INICIAL DO ASSOCIADO -->
+          <div class="tab-pane active" id="tab-home">
+            
+            <!-- CARTÃO DIGITAL -->
+            <div class="user-card-header">
+              <div class="user-card-top">
+                <div class="user-info-group">
+                  <div class="user-avatar-lg" id="userAvatarLg">JS</div>
+                  <div>
+                    <h4 id="userNameHeader">João da Silva Santos</h4>
+                    <span class="user-status-tag">★ MEMBRO PREMIUM • ATIVO</span>
+                  </div>
+                </div>
+              </div>
+              <div class="user-card-metrics">
+                <div>
+                  <span class="metric-lbl">Economia Acumulada</span>
+                  <span class="metric-val">R$ 180,00</span>
+                </div>
+                <button class="btn-qr-caixa" onclick="openQrModal()">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM10 3h4v4h-4zM14 10h4v4h-4zM10 14h4v4h-4zM15 15h6v6h-6z"/></svg>
+                  USAR NO CAIXA
+                </button>
+              </div>
+            </div>
+
+            <!-- MEUS BENEFÍCIOS (ÍCONES DO CARROSSEL/SLIDES) -->
+            <div class="benefits-grid-box">
+              <div class="grid-section-title">Seus Benefícios</div>
+              <div class="user-benefits-grid" id="dashboardBenefitsGrid">
+                <!-- Inserido dinamicamente com os 8 benefícios reais do Slide -->
+              </div>
+            </div>
+
+            <!-- BASE: PROMOÇÃO & SUPORTE -->
+            <div class="dark-footer-module">
+              <span class="promo-badge">🔥 PROMOÇÃO DA SEMANA</span>
+              <div class="promo-title">Até 50% OFF nas redes de farmácias cadastradas</div>
+              <p class="promo-desc">Apresente seu CPF no caixa para ativar o desconto automático no seu medicamento.</p>
+              <button class="btn-whatsapp-suporte" onclick="toast('Iniciando atendimento via WhatsApp...')">
+                💬 Suporte Rápido via WhatsApp
+              </button>
+            </div>
+
+          </div>
+
+          <!-- MINHA CONTA -->
+          <div class="tab-pane" id="tab-conta">
+            <div class="section-header">
+              <h3>Minha Conta</h3>
+              <p>Gerencie seus dados pessoais</p>
+            </div>
+            <div style="background:#fff; border:1px solid var(--gray-border); border-radius:14px; padding:14px; margin-bottom:14px;">
+              <div class="form-group">
+                <label>Nome Completo</label>
+                <input type="text" value="João da Silva Santos" id="profileNome" style="color:var(--navy) !important;">
+              </div>
+              <div class="form-group">
+                <label>E-mail</label>
+                <input type="email" value="joao.silva@servidor.ba.gov.br" id="profileEmail">
+              </div>
+              <div class="form-group">
+                <label>Vínculo</label>
+                <input type="text" value="Servidor Municipal" disabled style="background:#f1f5f9;">
+              </div>
+              <button class="cta" style="margin-top:10px;" onclick="toast('Dados atualizados com sucesso!')">Salvar Alterações</button>
+            </div>
+          </div>
+
+          <!-- CONFIGURAÇÕES -->
+          <div class="tab-pane" id="tab-config">
+            <div class="section-header">
+              <h3>Configurações</h3>
+              <p>Preferências da sua conta</p>
+            </div>
+            <div style="background:#fff; border:1px solid var(--gray-border); border-radius:14px; padding:14px; margin-bottom:14px;">
+              <div style="display:flex; align-items:center; justify-content:space-between; padding:10px 0; border-bottom:1px solid var(--gray-border);">
+                <div>
+                  <strong style="color:var(--navy); font-size:12px;">Alertas via WhatsApp/SMS</strong>
+                </div>
+                <input type="checkbox" checked style="width:16px; height:16px; accent-color: var(--red2);">
+              </div>
+              <div style="display:flex; align-items:center; justify-content:space-between; padding:10px 0;">
+                <div>
+                  <strong style="color:var(--navy); font-size:12px;">Autenticação 2FA</strong>
+                </div>
+                <input type="checkbox" checked disabled style="width:16px; height:16px;">
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </main>
+    </div>
+
+    <!-- Modais Auxiliares -->
+    <div class="overlay" id="overlayRedirect">
+      <div class="modal" style="text-align:center;">
+        <button class="close" onclick="closeRedirectModal()">✕</button>
+        <div style="font-size:32px; margin-bottom:8px;">🚀</div>
+        <div class="modal-tag">EXTERNO</div>
+        <h2 id="redirectTitle" style="margin-right:0; font-size:16px;">Redirecionando...</h2>
+        <p id="redirectText">Deseja acessar a plataforma parceira?</p>
+        <button class="cta" id="btnContinueRedirect">CONTINUAR</button>
+      </div>
+    </div>
+
+    <div class="overlay" id="overlayInternal">
+      <div class="modal">
+        <button class="close" onclick="closeInternalModal()">✕</button>
+        <div class="modal-tag">INTERNO</div>
+        <h2 id="internalTitle">Detalhes</h2>
+        <p id="internalText" style="margin-bottom:16px;"></p>
+        <button class="cta" onclick="toast('Solicitação registrada!'); closeInternalModal();">SOLICITAR ATENDIMENTO</button>
+      </div>
+    </div>
+
+
+    <!-- LOGIN ADMINISTRATIVO -->
+    <div class="overlay" id="overlayAdminLogin">
+      <div class="modal">
+        <button class="close" onclick="closeAdminLogin()">×</button>
+        <div class="modal-tag" style="background:linear-gradient(135deg,#07549a,#0284c7)">ÁREA ADMINISTRATIVA</div>
+        <h2>Acesso do Gestor</h2>
+        <p>Restrito à equipe AJUBAHIA.</p>
+        <div class="form-group">
+          <label for="adminUser">Usuário / CPF do gestor: *</label>
+          <input type="text" id="adminUser" placeholder="admin.ajubahia">
+        </div>
+        <div class="form-group">
+          <label for="adminSenha">Senha: *</label>
+          <div class="password-input-wrapper">
+            <input type="password" id="adminSenha" placeholder="Digite sua senha">
+            <button type="button" class="toggle-password" onclick="togglePasswordVisibility('adminSenha', this)">👁</button>
+          </div>
+        </div>
+        <button class="cta" onclick="finishAdminLogin()">ENTRAR NO PAINEL</button>
+      </div>
+    </div>
+
+    <!-- PAINEL ADMINISTRATIVO -->
+    <div class="admin-layout" id="adminView">
+      <div class="admin-mask" id="adminMask" onclick="closeAdminDrawer()"></div>
+      <aside class="admin-drawer" id="adminDrawer">
+        <div class="drawer-header">
+          <div class="brand">
+            <div class="flag"></div>
+            <div>
+              <div class="brand-text"><span class="aju">AJU</span><span class="bahia">BAHIA</span></div>
+              <span class="brand-sub">PAINEL ADMINISTRATIVO</span>
+            </div>
+          </div>
+          <button class="drawer-close" onclick="closeAdminDrawer()">✕</button>
+        </div>
+        <div class="admin-item active" id="adm-menu-painel" onclick="switchAdminPane('adm-painel', this)"><span>📊</span> Painel Geral</div>
+        <div class="admin-item" id="adm-menu-cadastro" onclick="switchAdminPane('adm-cadastro', this)"><span>📝</span> Cadastrar Associado</div>
+        <div class="admin-item" id="adm-menu-lista" onclick="switchAdminPane('adm-lista', this)"><span>👥</span> Associados</div>
+        <div class="admin-item logout" onclick="logoutAdmin()"><span>🚪</span> Sair do Painel</div>
+      </aside>
+
+      <header class="admin-header">
+        <button class="btn-hamburger" onclick="openAdminDrawer()">☰</button>
+        <div class="admin-title">Painel Administrativo<small>AJUBAHIA · GESTÃO</small></div>
+        <div class="admin-avatar">AD</div>
+      </header>
+
+      <main class="admin-main">
+        <section class="admin-pane active" id="adm-painel">
+          <div class="stat-hero">
+            <small>Associados ativos</small>
+            <div class="big" id="assocCount">0</div>
+            <p>Servidores estaduais e municipais filiados à AJUBAHIA.</p>
+          </div>
+          <div class="stat-grid">
+            <div class="stat-card"><small>Novos no mês</small><strong id="assocNovos">0</strong></div>
+            <div class="stat-card"><small>Municipais</small><strong id="assocMun">0</strong></div>
+            <div class="stat-card"><small>Estaduais</small><strong id="assocEst">0</strong></div>
+            <div class="stat-card"><small>Fichas pendentes</small><strong id="assocPend">0</strong></div>
+          </div>
+          <div class="admin-section-title">Ações rápidas</div>
+          <div class="admin-card">
+            <button class="btn-admin-save" onclick="switchAdminPane('adm-cadastro', document.getElementById('adm-menu-cadastro'))">＋ CADASTRAR NOVO ASSOCIADO</button>
+          </div>
+        </section>
+
+        <section class="admin-pane" id="adm-cadastro">
+          <div class="admin-card">
+            <div class="modal-tag" style="background:linear-gradient(135deg,var(--red2),var(--red-dark))">FICHA DE CADASTRO</div>
+            <h3 style="font-size:14px;font-weight:900;color:var(--navy);margin:8px 0 2px">Cadastro do Associado AJUBAHIA</h3>
+            <p style="font-size:10px;color:var(--text-muted)">Centro de Apoio ao Servidor Público</p>
+
+            <div class="ficha-legend">Identificação</div>
+            <div class="ficha-grid">
+              <div class="ficha-field full"><label>Nome</label><input id="fNome" placeholder="Nome completo"></div>
+              <div class="ficha-field"><label>Sexo</label><select id="fSexo"><option>Masculino</option><option>Feminino</option></select></div>
+              <div class="ficha-field"><label>Data de nascimento</label><input id="fNasc" placeholder="00/00/0000"></div>
+              <div class="ficha-field"><label>Estado civil</label><select id="fEstCivil"><option>Solteiro(a)</option><option>Casado(a)</option><option>Divorciado(a)</option><option>Viúvo(a)</option><option>União estável</option></select></div>
+              <div class="ficha-field"><label>CPF</label><input id="fCpf" placeholder="000.000.000-00"></div>
+              <div class="ficha-field"><label>RG</label><input id="fRg" placeholder="00.000.000-00"></div>
+              <div class="ficha-field"><label>Celular</label><input id="fCel" placeholder="(71) 99999-9999"></div>
+              <div class="ficha-field full"><label>E-mail</label><input id="fEmail" placeholder="email@exemplo.com"></div>
+            </div>
+
+            <div class="ficha-legend">Vínculo funcional</div>
+            <div class="ficha-grid">
+              <div class="ficha-field"><label>Servidor</label><select id="fVinculo"><option>Municipal</option><option>Estadual</option></select></div>
+              <div class="ficha-field"><label>Órgão</label><input id="fOrgao" placeholder="Órgão / Secretaria"></div>
+              <div class="ficha-field"><label>Matrícula</label><input id="fMatricula" placeholder="000000-0"></div>
+              <div class="ficha-field"><label>Função / Cargo</label><input id="fCargo" placeholder="Cargo"></div>
+              <div class="ficha-field full"><label>Local de trabalho</label><input id="fLocal" placeholder="Unidade / lotação"></div>
+            </div>
+
+            <div class="ficha-legend">Endereço</div>
+            <div class="ficha-grid">
+              <div class="ficha-field full"><label>Endereço</label><input id="fEnd" placeholder="Rua / Avenida"></div>
+              <div class="ficha-field"><label>Nº</label><input id="fNum" placeholder="000"></div>
+              <div class="ficha-field"><label>Complemento</label><input id="fComp" placeholder="Apto / Bloco"></div>
+              <div class="ficha-field"><label>Bairro</label><input id="fBairro" placeholder="Bairro"></div>
+              <div class="ficha-field"><label>Cidade</label><input id="fCidade" placeholder="Cidade"></div>
+              <div class="ficha-field"><label>CEP</label><input id="fCep" placeholder="00000-000"></div>
+              <div class="ficha-field"><label>Consultor</label><input id="fConsultor" placeholder="Nome do consultor"></div>
+            </div>
+
+            <div class="ficha-legend">Plano</div>
+            <div class="plan-pick">
+              <label><input type="radio" name="fPlano" value="Familiar Essencial - R$ 65,00" checked> Familiar Essencial — R$ 65,00</label>
+              <label><input type="radio" name="fPlano" value="Individual Premium - R$ 89,00"> Individual Premium — R$ 89,00</label>
+              <label><input type="radio" name="fPlano" value="Familiar Premium - R$ 129,00"> Familiar Premium — R$ 129,00</label>
+            </div>
+
+            <div class="ficha-legend">Termo de filiação</div>
+            <div class="termo-box">
+              Pelo presente Termo o associado acima qualificado declara e efetiva a sua admissão voluntária ao quadro de associado beneficiário da ASSOCIAÇÃO DOS SERVIDORES PÚBLICOS ESTADUAIS E MUNICIPAIS DO ESTADO DA BAHIA — AJUBAHIA, CNPJ nº 13.109.412/0001-06, com sede na Avenida Rodrigues Lima, 117, Sala 04, Centro, Alagoinhas/BA. O associado manifesta ciência e concordância com o Estatuto Social, o Regimento Interno e demais normas internas, ciente de que a vinculação é associativa e não obrigatória, podendo ser cancelada a qualquer tempo mediante solicitação formal. Autoriza o desconto em folha de pagamento, em favor da AJUBAHIA, da mensalidade de contribuição associativa e dos benefícios assistenciais expressamente contratados. Fica eleito o foro de Salvador/BA.
+            </div>
+            <label class="check-line"><input type="checkbox" id="fTermo"> Li e concordo com o Termo de Filiação.</label>
+            <label class="check-line"><input type="checkbox" id="fDesconto"> Autorizo o desconto em folha de pagamento.</label>
+            <button class="btn-admin-save" onclick="salvarFicha()">SALVAR CADASTRO</button>
+          </div>
+        </section>
+
+        <section class="admin-pane" id="adm-lista">
+          <div class="admin-card">
+            <div class="admin-section-title" style="margin-top:0">Últimos associados</div>
+            <div id="assocList"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <!-- ====== CHATBOT ====== -->
+    <button class="chat-fab" id="chatFab" onclick="toggleChat()" aria-label="Abrir chat de ajuda">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      <span class="chat-fab-dot"></span>
+    </button>
+
+    <div class="chat-panel" id="chatPanel">
+      <div class="chat-head">
+        <div class="chat-avatar">AJ</div>
+        <div class="chat-head-txt">
+          <strong>Assistente Ajubahia</strong>
+          <small><span class="chat-online"></span> online agora</small>
+        </div>
+        <button class="chat-close" onclick="toggleChat()">✕</button>
+      </div>
+      <div class="chat-body" id="chatBody"></div>
+      <div class="chat-options" id="chatOptions"></div>
+    </div>
+
+
+  </div>
+</div>
+
+<script>
+const logos = {
+  telemedicina: `<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="50" cy="50" r="44" fill="url(#grad1)"/>
+    <path d="M50 24 V76 M24 50 H76" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+    <defs><linearGradient id="grad1" x1="0" y1="0" x2="100" y2="100"><stop offset="0%" stop-color="#df252d"/><stop offset="100%" stop-color="#07549a"/></linearGradient></defs>
+  </svg>`,
+  clube: `<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M20 20 H55 L85 50 L50 85 L20 55 Z" fill="url(#grad2)"/>
+    <circle cx="35" cy="35" r="6" fill="#ffffff"/>
+    <text x="38" y="70" font-family="sans-serif" font-weight="900" font-size="30" fill="#ffffff">%</text>
+    <defs><linearGradient id="grad2" x1="0" y1="0" x2="100" y2="100"><stop offset="0%" stop-color="#0284c7"/><stop offset="100%" stop-color="#df252d"/></linearGradient></defs>
+  </svg>`,
+  meritum: `<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <polygon points="50,8 64,34 92,38 71,58 76,86 50,72 24,86 29,58 8,38 36,34" fill="url(#grad3)"/>
+    <defs><linearGradient id="grad3" x1="0" y1="0" x2="100" y2="100"><stop offset="0%" stop-color="#f0443b"/><stop offset="100%" stop-color="#07549a"/></linearGradient></defs>
+  </svg>`,
+  juridico: `<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M50 15 V75 M25 75 H75" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+    <rect x="18" y="75" width="64" height="10" rx="3" fill="#df252d"/>
+  </svg>`,
+  contabil: `<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect x="20" y="15" width="60" height="70" rx="12" fill="url(#grad4)"/>
+    <path d="M25 70 L45 50 L60 60 L75 40" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+    <defs><linearGradient id="grad4" x1="0" y1="0" x2="0" y2="100%"><stop offset="0%" stop-color="#0284c7"/><stop offset="100%" stop-color="#df252d"/></linearGradient></defs>
+  </svg>`,
+  consignado: `<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect x="18" y="28" width="64" height="48" rx="10" fill="url(#grad5)"/>
+    <path d="M18 40 H82" stroke="#f0443b" stroke-width="6"/>
+    <defs><linearGradient id="grad5" x1="0" y1="0" x2="100" y2="100"><stop offset="0%" stop-color="#0f172a"/><stop offset="100%" stop-color="#1e293b"/></linearGradient></defs>
+  </svg>`,
+  ajucard: `<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect x="15" y="25" width="70" height="50" rx="10" fill="url(#grad6)"/>
+    <rect x="15" y="36" width="70" height="10" fill="#df252d"/>
+    <defs><linearGradient id="grad6" x1="0" y1="0" x2="100" y2="100"><stop offset="0%" stop-color="#1e293b"/><stop offset="100%" stop-color="#0f172a"/></linearGradient></defs>
+  </svg>`,
+  funerario: `<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M50 14 C 30 14, 15 28, 15 48 C 15 73, 50 88, 50 88 C 50 88, 85 73, 85 48 C 85 28, 70 14, 50 14 Z" fill="url(#grad7)"/>
+    <path d="M50 30 V60 M38 40 H62" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+    <defs><linearGradient id="grad7" x1="0" y1="0" x2="0" y2="100%"><stop offset="0%" stop-color="#f0443b"/><stop offset="100%" stop-color="#0f172a"/></linearGradient></defs>
+  </svg>`
+};
+
+/* Ícones dos benefícios escolhidos pelo significado do nome */
+const BENEFIT_ICON_SVG = {
+  clock:'<path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/>',
+  video:'<rect x="2" y="6" width="13" height="12" rx="2"/><path d="M15 11l7-4v10l-7-4"/>',
+  zap:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+  file:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',
+  pill:'<rect x="3" y="8" width="18" height="8" rx="4" transform="rotate(-45 12 12)"/><path d="M8.5 8.5l7 7"/>',
+  film:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 12h18"/>',
+  tag:'<path d="M20 12l-8 8-8-8V4h8z"/><circle cx="8.5" cy="8.5" r="1.2"/>',
+  cap:'<path d="M3 9l9-4 9 4-9 4-9-4z"/><path d="M7 11v4c0 1.5 2.5 3 5 3s5-1.5 5-3v-4"/>',
+  star:'<path d="M12 3l2.7 5.6 6.3.9-4.5 4.3 1 6.2-5.5-2.9L6.5 20l1-6.2L3 9.5l6.3-.9z"/>',
+  trend:'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+  gift:'<rect x="3" y="9" width="18" height="11" rx="2"/><path d="M3 13h18M12 9v11"/><path d="M12 9S9.5 4 7.5 5.5 9 9 12 9zM12 9s2.5-5 4.5-3.5S15 9 12 9z"/>',
+  crown:'<path d="M4 18h16M4 18L3 7l5 4 4-6 4 6 5-4-1 11z"/>',
+  scale:'<path d="M12 3v18M6 21h12M4 8h16M7 8l-3 6h6zM17 8l-3 6h6z"/>',
+  chat:'<path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+  badge:'<circle cx="12" cy="9" r="5"/><path d="M8.5 13.5L7 22l5-2.5L17 22l-1.5-8.5"/>',
+  headset:'<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2" y="13" width="4" height="6" rx="1.5"/><rect x="18" y="13" width="4" height="6" rx="1.5"/>',
+  chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  compass:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+  wallet:'<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/><circle cx="17" cy="14" r="1.3"/>',
+  shieldcheck:'<path d="M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/>',
+  flash:'<path d="M6 12h12M12 6v12"/><circle cx="12" cy="12" r="9"/>',
+  building:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h2M14 7h2M8 11h2M14 11h2M10 21v-4h4v4"/>',
+  cart:'<circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.5 12h11L21 7H6"/>',
+  nofee:'<circle cx="12" cy="12" r="9"/><path d="M6 18L18 6"/>',
+  family:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 11a2.5 2.5 0 1 0 0-5"/><path d="M17 20c0-2.2-.8-4-2-5.2"/>',
+  heart:'<path d="M12 20s-7-4.4-7-9.2A4 4 0 0 1 12 8a4 4 0 0 1 7 2.8C19 15.6 12 20 12 20z"/>',
+  umbrella:'<path d="M3 12a9 9 0 0 1 18 0z"/><path d="M12 12v6a2.5 2.5 0 0 0 5 0"/>',
+  check:'<path d="M5 13l4 4 10-10"/>'
+};
+function benefitIcon(name){
+  const n = (name||"").toLowerCase();
+  const rules = [
+    [/24h|hora|filas/, 'clock'],
+    [/m[eé]dico|online|consult/, 'video'],
+    [/receita|declara|documento|parecer/, 'file'],
+    [/farm[aá]cia/, 'pill'],
+    [/cinema|lazer/, 'film'],
+    [/marca|loja/, 'tag'],
+    [/faculdade|universi|educa/, 'cap'],
+    [/exclusiv/, 'crown'],
+    [/ponto|vantagen/, 'star'],
+    [/incentiv/, 'trend'],
+    [/recompensa|pr[eê]mio/, 'gift'],
+    [/direito|legal|jur[ií]dic|advogad/, 'scale'],
+    [/atendimento direto|atendimento/, 'chat'],
+    [/espec/, 'badge'],
+    [/suporte/, 'headset'],
+    [/fiscal|an[aá]lise/, 'chart'],
+    [/orienta/, 'compass'],
+    [/folha|desconto/, 'wallet'],
+    [/burocracia/, 'flash'],
+    [/seguran|prote|garantid/, 'shieldcheck'],
+    [/praticidade/, 'zap'],
+    [/municipal|servidor/, 'building'],
+    [/compra/, 'cart'],
+    [/anuidade/, 'nofee'],
+    [/familiar|fam[ií]lia/, 'family'],
+    [/amparo|humaniz/, 'heart'],
+    [/cobertura/, 'umbrella']
+  ];
+  const key = (rules.find(([re]) => re.test(n)) || [null,'check'])[1];
+  return `<svg viewBox="0 0 24 24">${BENEFIT_ICON_SVG[key]}</svg>`;
+}
+
+const slides=[
+  {
+    tag:"BENEFÍCIO EXTERNO", 
+    title:"Telemedicina 24h", 
+    text:"Consultas e orientações médicas online para você e sua família 24 horas por dia.", 
+    benefits:["Atendimento 24h","Médicos Online","Sem Filas","Receitas Digitais"],
+    logoKey:"telemedicina",
+    details: "Acesso ilimitado a consultas com médicos de clínica geral e especialistas através de videochamada de alta definição.",
+    highlights: ["Cliníca geral e 15+ especialidades","Inclusão de até 4 dependentes","Prescrição médica digital enviada por SMS/WhatsApp"],
+    howToUse: "Acesse as orientações para início imediato do atendimento online."
+  },
+  {
+    tag:"BENEFÍCIO EXTERNO", 
+    title:"Clube de Descontos", 
+    text:"Economize em farmácias, cinemas, faculdades e lojas parceiras.", 
+    benefits:["Farmácias","Cinemas e Lazer","Grandes Marcas","Faculdades"],
+    logoKey:"clube",
+    details: "Descontos exclusivos em uma rede com mais de 10.000 estabelecimentos credenciados.",
+    highlights: ["Até 60% de desconto em medicamentos","Descontos em mensalidades universitárias","Ingressos de cinema com valor reduzido"],
+    howToUse: "Apresente seu CPF e a carteira digital nas lojas físicas ou cupons no Portal."
+  },
+  {
+    tag:"BENEFÍCIO EXTERNO", 
+    title:"Programa Meritum", 
+    text:"Plataforma exclusiva de vantagens e prêmios para servidores associados.", 
+    benefits:["Pontos e Vantagens","Incentivos","Recompensas","Exclusivo"],
+    logoKey:"meritum",
+    details: "Programa de pontos e recompensas focado no servidor público.",
+    highlights: ["Acúmulo de pontos automático","Troca por produtos e vouchers digitais","Sorteios mensais"],
+    howToUse: "Acompanhe seus pontos pelo Portal do Associado e resgate recompensas."
+  },
+  {
+    tag:"BENEFÍCIO INTERNO", 
+    title:"Assistência Jurídica", 
+    text:"Suporte jurídico completo com advogados especializados.", 
+    benefits:["Defesa de Direitos","Consultoria Legal","Advogados Espec.","Atendimento Direto"],
+    logoKey:"juridico",
+    details: "Equipe jurídica pronta para defender os direitos dos servidores públicos.",
+    highlights: ["Consultoria presencial e online gratuita","Especialistas em direito administrativo","Análise e emissão de pareceres"],
+    howToUse: "Solicite um agendamento diretamente no portal ou WhatsApp."
+  },
+  {
+    tag:"BENEFÍCIO INTERNO", 
+    title:"Assistência Contábil", 
+    text:"Orientação fiscal e auxílio completo no Imposto de Renda.", 
+    benefits:["Declaração IR","Análise Fiscal","Orientação","Suporte Técnico"],
+    logoKey:"contabil",
+    details: "Suporte especializado para elaboração e envio da sua Declaração de Imposto de Renda.",
+    highlights: ["Elaboração completa do IRPF","Consultoria sobre rendimentos","Planejamento tributário"],
+    howToUse: "Envie seus documentos pelo portal durante o período de declaração."
+  },
+  {
+    tag:"BENEFÍCIO INTERNO", 
+    title:"Benefício Consignado", 
+    text:"Vantagens exclusivas com praticidade do desconto em folha.", 
+    benefits:["Desconto Folha","Sem Burocracia","Segurança","Praticidade"],
+    logoKey:"consignado",
+    details: "Facilidade de acesso a soluções financeiras integradas com taxas diferenciadas.",
+    highlights: ["Taxas de juros reduzidas","Desconto direto no contracheque","Sem consulta ao SPC/Serasa"],
+    howToUse: "Consulte sua margem disponível na aba de perfil."
+  },
+  {
+    tag:"DESTAQUE MUNICIPAL", 
+    title:"Cartão AjuCard", 
+    text:"Seu cartão exclusivo para Servidores Municipais com limite em folha.", 
+    benefits:["Servidor Municipal","Compra Garantida","Desconto Folha","Sem Anuidade"],
+    logoKey:"ajucard",
+    details: "Cartão exclusivo para servidores municipais associados com pagamento facilitado.",
+    highlights: ["Anuidade zero garantida","Aprovado sem burocracia","Rede credenciada na Bahia"],
+    howToUse: "Acesse seu cartão virtual ou valide o QR Code no caixa."
+  },
+  {
+    tag:"BENEFÍCIO INTERNO", 
+    title:"Seguro Funerário", 
+    text:"Tranquilidade e amparo completo com auxílio funeral para a família.", 
+    benefits:["Proteção Familiar","Amparo Completo","Sem Burocracia","Cobertura Ampla"],
+    logoKey:"funerario",
+    details: "Assistência funerária completa 24 horas para o associado e familiares.",
+    highlights: ["Cobertura nacional 24h","Inclusão de cônjuge e filhos","Atendimento humanizado"],
+    howToUse: "Em emergências, acione nossa central 0800 disponível 24h."
+  }
+];
+
+let current=0, timer, targetRedirectUrl = "";
+let selectedPlanValue = null;
+
+function build(){
+  document.getElementById("hero").innerHTML=slides.map((s,i)=>`
+    <section class="slide ${i===0?"active":""}" onclick="openPropaganda(${i})">
+      <div class="content">
+        <span class="tag">${s.tag}</span>
+        <div class="slide-header">
+          <div class="slide-icon-badge">
+            ${logos[s.logoKey]}
+          </div>
+          <h1>${s.title}</h1>
+        </div>
+        <p class="desc">${s.text}</p>
+        <div class="benefits">
+          ${s.benefits.map(b=>`<div class="benefit"><span class="b-ico">${benefitIcon(b)}</span><span>${b}</span></div>`).join("")}
+        </div>
+      </div>
+    </section>
+  `).join("");
+
+  document.getElementById("dots").innerHTML=slides.map((_,i)=>
+    `<button class="dot ${i===0?"active":""}" onclick="event.stopPropagation();goTo(${i})"></button>`
+  ).join("");
+
+  // Constrói os Benefícios na Página Inicial do Usuário
+  const gridContainer = document.getElementById("dashboardBenefitsGrid");
+  if(gridContainer) {
+    gridContainer.innerHTML = slides.map((s, i) => {
+      const isExternal = s.tag.includes("EXTERNO");
+      const isCard = s.logoKey === "ajucard";
+      const typeClass = isCard ? "card-benefit" : (isExternal ? "external-benefit" : "internal-benefit");
+      const typeLabel = isCard ? "Carteira" : (isExternal ? "Acesso externo" : "App interno");
+
+      return `
+        <div class="grid-item ${typeClass}" onclick="openBenefit(${i})" title="Abrir ${s.title}">
+          <div class="icon-circle">
+            ${logos[s.logoKey]}
+          </div>
+          <span>${s.title}</span>
+          <small class="benefit-type">${typeLabel}</small>
+        </div>
+      `;
+    }).join("");
+  }
+}
+
+function render(){
+  document.querySelectorAll(".slide").forEach((e,i)=>e.classList.toggle("active",i===current));
+  document.querySelectorAll(".dot").forEach((e,i)=>e.classList.toggle("active",i===current));
+}
+
+function goTo(i){ current=i; render(); restart(); }
+function next(){ current=(current+1)%slides.length; render(); }
+function restart(){ clearInterval(timer); timer=setInterval(next,5500); }
+
+/* CONTROLE DO MENU LATERAL (DRAWER) */
+function openDrawer(){
+  document.getElementById("sideDrawer").classList.add("open");
+  document.getElementById("drawerOverlay").classList.add("show");
+}
+
+function closeDrawer(){
+  document.getElementById("sideDrawer").classList.remove("open");
+  document.getElementById("drawerOverlay").classList.remove("show");
+}
+
+function switchTabDrawer(tabId, element){
+  document.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("active"));
+  document.querySelectorAll(".drawer-item").forEach(i => i.classList.remove("active"));
+  
+  document.getElementById(tabId).classList.add("active");
+  if(element) element.classList.add("active");
+  closeDrawer();
+}
+
+function triggerSuporteDrawer(){
+  closeDrawer();
+  toast('Iniciando suporte via WhatsApp...');
+}
+
+/*
+ * Navegação de benefícios inspirada no V4:
+ * - benefícios externos: passam pelo modal de redirecionamento;
+ * - benefícios internos: abrem a ação interna do portal;
+ * - AjuCard: abre diretamente a carteira/QR Code.
+ */
+
+function openBenefit(i){
+  const s = slides[i];
+
+  if(s.logoKey === "ajucard"){
+    openQrModal();
+    return;
+  }
+
+  if(s.tag.includes("EXTERNO")){
+    const urls = {
+      telemedicina: "https://telemedicina.example.com",
+      clube: "https://clubedescontos.example.com",
+      meritum: "https://meritum.example.com"
+    };
+    openRedirectModal(s.title, urls[s.logoKey] || "#");
+    return;
+  }
+
+  openInternalBenefitApp(s);
+}
+
+function openInternalBenefitApp(s){
+  const layer = document.getElementById("internalAppLayer");
+  const title = document.getElementById("internalAppTitle");
+  const content = document.getElementById("internalAppContent");
+
+  const templates = {
+    juridico: {
+      icon:"⚖️", subtitle:"Orientação jurídica para associados",
+      card:"Solicite atendimento, consulte orientações e acompanhe suas solicitações jurídicas.",
+      action:"Solicitar Atendimento"
+    },
+    contabil: {
+      icon:"🧾", subtitle:"Serviços contábeis e declaração de IR",
+      card:"Envie seus documentos e acompanhe o atendimento da equipe contábil.",
+      action:"Enviar Documentos"
+    },
+    consignado: {
+      icon:"💳", subtitle:"Consignado e gestão financeira",
+      card:"Consulte margem, opções disponíveis e informações sobre seu benefício consignado.",
+      action:"Consultar Margem"
+    },
+    funerario: {
+      icon:"🛡️", subtitle:"Proteção e assistência familiar",
+      card:"Acesse informações da cobertura e encontre os canais de atendimento da assistência.",
+      action:"Ver Cobertura"
+    }
+  };
+
+  const t = templates[s.logoKey] || {
+    icon:"★", subtitle:"Serviço exclusivo para associados",
+    card:s.details || "Gerencie este benefício diretamente pelo Portal do Associado.",
+    action:"Acessar benefício"
+  };
+
+  title.textContent = s.title;
+  content.innerHTML = `
+    <div class="internal-app-hero">
+      <div class="app-icon">${t.icon}</div>
+      <h3>${s.title}</h3>
+      <p>${t.subtitle}</p>
+    </div>
+    <div class="internal-app-card">
+      <h4>Área do benefício</h4>
+      <p>${t.card}</p>
+      <button class="internal-app-action" onclick="toast('${t.action} selecionado!')">${t.action}</button>
+    </div>
+    <div class="internal-app-list">
+      <div class="internal-app-stat"><small>Status</small><strong>Disponível</strong></div>
+      <div class="internal-app-stat"><small>Associado</small><strong>Ativo</strong></div>
+    </div>
+  `;
+
+  layer.classList.add("show");
+}
+
+function openPropaganda(i){
+  const s=slides[i];
+  document.getElementById("mTag").textContent=s.tag;
+  document.getElementById("mTitle").textContent=s.title;
+  document.getElementById("mText").textContent=s.details;
+  
+  const hList = document.getElementById("mHighlights");
+  hList.innerHTML = s.highlights.map(h => `<li>${h}</li>`).join("");
+
+  document.getElementById("mHowToUse").textContent = s.howToUse;
+
+  document.getElementById("overlayPropaganda").classList.add("show");
+  clearInterval(timer);
+}
+
+function closePropaganda(){
+  document.getElementById("overlayPropaganda").classList.remove("show");
+  restart();
+}
+
+function openQrModal(){
+  document.getElementById("overlayQrCode").classList.add("show");
+}
+
+function closeQrModal(){
+  document.getElementById("overlayQrCode").classList.remove("show");
+}
+
+/* Login */
+function openLogin(){
+  document.getElementById("loginCpf").value = "";
+  document.getElementById("loginSenha").value = "";
+  document.getElementById("overlayLogin1").classList.add("show");
+  clearInterval(timer);
+}
+
+function closeLogin(){
+  document.getElementById("overlayLogin1").classList.remove("show");
+  document.getElementById("overlayLogin2").classList.remove("show");
+  restart();
+}
+
+function goToLogin2(){
+  const cpf = document.getElementById("loginCpf").value.trim();
+  const senha = document.getElementById("loginSenha").value;
+
+  if(!cpf || !senha){
+    toast("Preencha o CPF e a senha.");
+    return;
+  }
+
+  document.getElementById("overlayLogin1").classList.remove("show");
+  document.getElementById("overlayLogin2").classList.add("show");
+}
+
+function goToLogin1From2(){
+  document.getElementById("overlayLogin2").classList.remove("show");
+  document.getElementById("overlayLogin1").classList.add("show");
+}
+
+function finishLogin(){
+  closeLogin();
+  setupUser("SM", "João da Silva Santos", "987654-3");
+  document.getElementById("dashboardView").classList.add("show");
+}
+
+function togglePasswordVisibility(fieldId, btn){
+  const input = document.getElementById(fieldId);
+  if(input.type === "password"){
+    input.type = "text";
+    btn.textContent = "🙈";
+  } else {
+    input.type = "password";
+    btn.textContent = "👁";
+  }
+}
+
+/* CADASTRO */
+function openRegisterStep1(){
+  document.getElementById("cpfServidor").value = "";
+  document.getElementById("tipoServidor").value = "municipio";
+  document.getElementById("selectMunicipio").value = "Salvador";
+  document.getElementById("groupMunicipio").style.display = "flex";
+  document.getElementById("overlayReg1").classList.add("show");
+  clearInterval(timer);
+}
+
+function toggleMunicipioSelect(){
+  const tipo = document.getElementById("tipoServidor").value;
+  document.getElementById("groupMunicipio").style.display = (tipo === "municipio") ? "flex" : "none";
+}
+
+function goToStep2(){
+  const cpf = document.getElementById("cpfServidor").value.trim();
+  const tipo = document.getElementById("tipoServidor").value;
+  const muni = document.getElementById("selectMunicipio").value;
+
+  if(!cpf){
+    toast("Por favor, informe o seu CPF.");
+    return;
+  }
+
+  if(tipo === "municipio" && !muni){
+    toast("Selecione o seu município.");
+    return;
+  }
+
+  document.getElementById("overlayReg1").classList.remove("show");
+  document.getElementById("overlayReg2").classList.add("show");
+}
+
+function goToStep3(){
+  const contato = document.getElementById("contatoSeguranca").value.trim();
+  const codigo = document.getElementById("codigoVerificacao").value.trim();
+
+  if(!contato || !codigo){
+    toast("Informe o contato e o código de verificação enviado.");
+    return;
+  }
+
+  const cpf = document.getElementById("cpfServidor").value.trim() || "123.456.789-00";
+  const tipo = document.getElementById("tipoServidor").value;
+  const municipio = document.getElementById("selectMunicipio").value || "Salvador";
+  const vinculo = (tipo === "estado") ? "Estado da Bahia" : `Prefeitura de ${municipio}`;
+
+  document.getElementById("cpfServidorConf").value = cpf;
+  document.getElementById("tipoServidorConf").value = vinculo;
+
+  if(!document.getElementById("matriculaConf").value) document.getElementById("matriculaConf").value = "2024-88421";
+  if(!document.getElementById("nomeServidorConf").value) document.getElementById("nomeServidorConf").value = "João da Silva Santos";
+  if(!document.getElementById("enderecoServidorConf").value) document.getElementById("enderecoServidorConf").value = "Av. Sete de Setembro, 1020 - Salvador/BA";
+  if(!document.getElementById("contatoServidorConf").value) document.getElementById("contatoServidorConf").value = contato;
+  if(!document.getElementById("emailServidorConf").value) document.getElementById("emailServidorConf").value = "joao.silva@email.com";
+
+  document.getElementById("overlayReg2").classList.remove("show");
+  document.getElementById("overlayReg3").classList.add("show");
+}
+
+function updateContatoLabel(){
+  const tipo = document.getElementById("tipoContatoSeguranca").value;
+  const lbl = document.getElementById("lblContatoSeguranca");
+  const input = document.getElementById("contatoSeguranca");
+  
+  if(tipo === "email"){
+    lbl.textContent = "Endereço de E-mail: *";
+    input.placeholder = "seuemail@exemplo.com";
+  } else {
+    lbl.textContent = "Número de Telefone / WhatsApp: *";
+    input.placeholder = "(71) 99999-9999";
+  }
+}
+
+function sendSecurityCode(){
+  const contato = document.getElementById("contatoSeguranca").value.trim();
+  if(!contato){
+    toast("Informe o telefone/WhatsApp ou e-mail.");
+    return;
+  }
+  toast("Código enviado com sucesso!");
+}
+
+function goToStep4(){
+  const matricula = document.getElementById("matriculaConf").value.trim();
+  const nome = document.getElementById("nomeServidorConf").value.trim();
+  const endereco = document.getElementById("enderecoServidorConf").value.trim();
+
+  if(!matricula){
+    toast("Por favor, preencha o campo Matrícula.");
+    return;
+  }
+
+  if(!nome || !endereco){
+    toast("Por favor, confirme Nome e Endereço.");
+    return;
+  }
+
+  const tipoServidor = document.getElementById("tipoServidor").value;
+  const marginElement = document.getElementById("calculatedMarginValue");
+  const container = document.getElementById("plansContainer");
+  container.innerHTML = "";
+  selectedPlanValue = null;
+
+  let margemCalculada = 0;
+  const todosPlanos = [
+    { id: 'p79', valor: 79, titulo: 'Plano R$ 79,00/mês', desc: 'Acesso completo + Carteira digital' },
+    { id: 'p65', valor: 65, titulo: 'Plano R$ 65,00/mês', desc: 'Assistência Jurídica + Telemedicina' },
+    { id: 'p49', valor: 49, titulo: 'Plano R$ 49,00/mês', desc: 'Assistência básica e Descontos' }
+  ];
+
+  let planosExibidos = [];
+
+  if(tipoServidor === "estado"){
+    margemCalculada = 200;
+    marginElement.innerHTML = `R$ 200,00`;
+    planosExibidos = todosPlanos.filter(p => p.valor === 79);
+  } else {
+    margemCalculada = 65;
+    marginElement.innerHTML = `R$ 65,00`;
+    planosExibidos = todosPlanos;
+  }
+
+  planosExibidos.forEach((plano) => {
+    const podeSelecionar = plano.valor <= margemCalculada;
+    const isDefault = podeSelecionar && (selectedPlanValue === null);
+
+    if(isDefault) {
+      selectedPlanValue = plano.valor;
+    }
+
+    const card = document.createElement("label");
+    card.className = `plan-card ${!podeSelecionar ? 'disabled' : ''} ${isDefault ? 'selected' : ''}`;
+    
+    if(!podeSelecionar) {
+      card.onclick = function(e) {
+        e.preventDefault();
+        toast(`Plano indisponível. Seu limite de margem é R$ ${margemCalculada},00.`);
+      };
+    } else {
+      card.onclick = function() {
+        selectPlanCard(this, plano.valor);
+      };
+    }
+
+    card.innerHTML = `
+      <div class="plan-info">
+        <span class="plan-title">${plano.titulo}</span>
+        <span class="plan-sub">${plano.desc}</span>
+        <span class="plan-price" style="color:var(--blue-accent) !important;">R$ ${plano.valor},00 / mês</span>
+      </div>
+      <input type="radio" name="plano" value="${plano.valor}" ${!podeSelecionar ? 'disabled' : ''} ${isDefault ? 'checked' : ''}>
+    `;
+
+    container.appendChild(card);
+  });
+
+  document.getElementById("checkTermos").checked = false;
+  document.getElementById("checkAssinatura").checked = false;
+  document.getElementById("btnStep4Next").disabled = true;
+
+  document.getElementById("overlayReg3").classList.remove("show");
+  document.getElementById("overlayReg4").classList.add("show");
+}
+
+function selectPlanCard(cardElement, valor) {
+  const container = document.getElementById("plansContainer");
+  container.querySelectorAll(".plan-card").forEach(c => c.classList.remove("selected"));
+  cardElement.classList.add("selected");
+  const radio = cardElement.querySelector("input[type='radio']");
+  if(radio && !radio.disabled) {
+    radio.checked = true;
+    selectedPlanValue = valor;
+  }
+}
+
+function toggleTermsBox(){
+  const box = document.getElementById("termsBox");
+  box.classList.toggle("show");
+}
+
+function validatePlanStep(){
+  const t = document.getElementById("checkTermos").checked;
+  const a = document.getElementById("checkAssinatura").checked;
+  document.getElementById("btnStep4Next").disabled = !(t && a && selectedPlanValue !== null);
+}
+
+function goToStep5(){
+  const cpf = document.getElementById("cpfServidorConf").value.trim();
+  const nome = document.getElementById("nomeServidorConf").value.trim() || "João da Silva Santos";
+
+  document.getElementById("newLoginCpf").value = cpf;
+  if(!document.getElementById("newNomeExibicao").value) {
+    document.getElementById("newNomeExibicao").value = nome;
+  }
+
+  document.getElementById("overlayReg4").classList.remove("show");
+  document.getElementById("overlayReg5").classList.add("show");
+}
+
+function finishRegister(){
+  const nomeExib = document.getElementById("newNomeExibicao").value.trim();
+  const senha = document.getElementById("newSenha").value;
+  const confSenha = document.getElementById("confSenha").value;
+
+  if(!nomeExib || !senha || !confSenha){
+    toast("Preencha todos os campos obrigatórios.");
+    return;
+  }
+
+  if(senha !== confSenha){
+    toast("As senhas não coincidem.");
+    return;
+  }
+
+  document.getElementById("overlayReg5").classList.remove("show");
+  document.getElementById("overlayRegSuccess").classList.add("show");
+}
+
+function goToStep1From2(){ document.getElementById("overlayReg2").classList.remove("show"); document.getElementById("overlayReg1").classList.add("show"); }
+function goToStep2From3(){ document.getElementById("overlayReg3").classList.remove("show"); document.getElementById("overlayReg2").classList.add("show"); }
+function goToStep3From4(){ document.getElementById("overlayReg4").classList.remove("show"); document.getElementById("overlayReg3").classList.add("show"); }
+function goToStep4From5(){ document.getElementById("overlayReg5").classList.remove("show"); document.getElementById("overlayReg4").classList.add("show"); }
+
+function closeRegister(){
+  document.querySelectorAll(".overlay").forEach(o => o.classList.remove("show"));
+  restart();
+}
+
+function setupUser(tipo, nome, matricula){
+  const initials = nome.split(" ").map(n=>n[0]).join("").substring(0,2).toUpperCase();
+  document.getElementById("userAvatar").textContent = initials || "AS";
+  if(document.getElementById("userAvatarLg")) document.getElementById("userAvatarLg").textContent = initials || "AS";
+  if(document.getElementById("userNameHeader")) document.getElementById("userNameHeader").textContent = nome;
+}
+
+function logoutDashboard(){
+  closeDrawer();
+  document.getElementById("dashboardView").classList.remove("show");
+  toast("Sessão encerrada.");
+  restart();
+}
+
+function openRedirectModal(nome, url){
+  targetRedirectUrl = url;
+  document.getElementById("redirectTitle").textContent = "Acessar " + nome;
+  document.getElementById("redirectText").textContent = "Deseja ir para a plataforma parceira?";
+  
+  document.getElementById("btnContinueRedirect").onclick = function(){
+    closeRedirectModal();
+    window.open(targetRedirectUrl, "_blank");
+  };
+
+  document.getElementById("overlayRedirect").classList.add("show");
+}
+
+function closeRedirectModal(){
+  document.getElementById("overlayRedirect").classList.remove("show");
+}
+
+function openInternalModal(titulo, descricao){
+  const layer = document.getElementById("internalAppLayer");
+  const title = document.getElementById("internalAppTitle");
+  const content = document.getElementById("internalAppContent");
+
+  title.textContent = titulo;
+  content.innerHTML = `
+    <div class="internal-app-hero">
+      <div class="app-icon">✦</div>
+      <h3>${titulo}</h3>
+      <p>${descricao || "Gerencie este benefício diretamente pelo Portal do Associado."}</p>
+    </div>
+    <div class="internal-app-card">
+      <h4>Como funciona</h4>
+      <p>Esta é uma área interna do aplicativo. As informações e ações do benefício aparecem aqui sem sair do portal.</p>
+      <button class="internal-app-action" onclick="toast('Solicitação iniciada com sucesso!')">Acessar benefício</button>
+    </div>
+    <div class="internal-app-list">
+      <div class="internal-app-stat"><small>Status</small><strong>Ativo</strong></div>
+      <div class="internal-app-stat"><small>Disponibilidade</small><strong>24h</strong></div>
+    </div>
+  `;
+
+  layer.classList.add("show");
+}
+
+function closeInternalApp(){
+  document.getElementById("internalAppLayer").classList.remove("show");
+}
+
+function closeInternalModal(){
+  closeInternalApp();
+}
+
+function toast(text){
+  const e=document.getElementById("toast");
+  e.textContent=text;
+  e.classList.add("show");
+  setTimeout(()=>e.classList.remove("show"),2800);
+}
+
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape"){
+   closePropaganda();
+   closeRegister();
+   closeLogin();
+   closeInternalModal();
+   closeRedirectModal();
+   closeQrModal();
+   closeDrawer();
+ }
+ if(e.key==="ArrowRight")goTo((current+1)%slides.length);
+ if(e.key==="ArrowLeft")goTo((current-1+slides.length)%slides.length);
+});
+
+build();
+restart();
+setupUser("SM", "João da Silva Santos", "987654-3");
+
+/* ================= ÁREA ADMINISTRATIVA ================= */
+var totalAssociados = Math.floor(Math.random() * 201) + 100; /* 100 a 300 */
+var associadosDemo = [
+  ["Maria Souza Andrade","Municipal · Salvador"],
+  ["Carlos Eduardo Lima","Estadual · SEC-BA"],
+  ["Ana Paula Ferreira","Municipal · Alagoinhas"],
+  ["Roberto Nunes Dias","Estadual · SESAB"],
+  ["Juliana Ribeiro Matos","Municipal · Feira de Santana"]
+];
+
+function openAdminLogin(){
+  document.getElementById("overlayLogin1").classList.remove("show");
+  document.getElementById("adminUser").value = "";
+  document.getElementById("adminSenha").value = "";
+  document.getElementById("overlayAdminLogin").classList.add("show");
+  clearInterval(timer);
+}
+function closeAdminLogin(){
+  document.getElementById("overlayAdminLogin").classList.remove("show");
+  restart();
+}
+function finishAdminLogin(){
+  var u = document.getElementById("adminUser").value.trim();
+  var p = document.getElementById("adminSenha").value;
+  if(!u || !p){ toast("Informe usuário e senha do gestor."); return; }
+  closeAdminLogin();
+  clearInterval(timer);
+  renderAdminStats();
+  document.getElementById("adminView").classList.add("show");
+  toast("Bem-vindo ao painel administrativo.");
+}
+function renderAdminStats(){
+  var mun = Math.round(totalAssociados * 0.58);
+  document.getElementById("assocCount").textContent = totalAssociados;
+  document.getElementById("assocNovos").textContent = Math.floor(Math.random()*18)+4;
+  document.getElementById("assocMun").textContent = mun;
+  document.getElementById("assocEst").textContent = totalAssociados - mun;
+  document.getElementById("assocPend").textContent = Math.floor(Math.random()*9)+1;
+  var list = document.getElementById("assocList");
+  list.innerHTML = associadosDemo.map(function(a){
+    var ini = a[0].split(" ").map(function(n){return n[0]}).join("").substring(0,2).toUpperCase();
+    return '<div class="assoc-row"><div class="assoc-av">'+ini+'</div><div><strong>'+a[0]+'</strong><small>'+a[1]+'</small></div><span class="assoc-tag">ATIVO</span></div>';
+  }).join("");
+}
+function openAdminDrawer(){
+  document.getElementById("adminDrawer").classList.add("show");
+  document.getElementById("adminMask").classList.add("show");
+}
+function closeAdminDrawer(){
+  document.getElementById("adminDrawer").classList.remove("show");
+  document.getElementById("adminMask").classList.remove("show");
+}
+function switchAdminPane(paneId, el){
+  document.querySelectorAll(".admin-pane").forEach(function(p){p.classList.remove("active")});
+  document.getElementById(paneId).classList.add("active");
+  document.querySelectorAll(".admin-drawer .admin-item").forEach(function(i){i.classList.remove("active")});
+  if(el && el.classList.contains("admin-item")) el.classList.add("active");
+  closeAdminDrawer();
+  document.querySelector(".admin-main").scrollTop = 0;
+}
+function logoutAdmin(){
+  closeAdminDrawer();
+  document.getElementById("adminView").classList.remove("show");
+  toast("Sessão administrativa encerrada.");
+  restart();
+}
+function salvarFicha(){
+  var nome = document.getElementById("fNome").value.trim();
+  var cpf = document.getElementById("fCpf").value.trim();
+  var mat = document.getElementById("fMatricula").value.trim();
+  if(!nome || !cpf || !mat){ toast("Preencha nome, CPF e matrícula."); return; }
+  if(!document.getElementById("fTermo").checked || !document.getElementById("fDesconto").checked){
+    toast("Confirme o termo e a autorização de desconto."); return;
+  }
+  var vinc = document.getElementById("fVinculo").value;
+  var cidade = document.getElementById("fCidade").value.trim() || "Bahia";
+  associadosDemo.unshift([nome, vinc + " · " + cidade]);
+  totalAssociados++;
+  renderAdminStats();
+  ["fNome","fNasc","fCpf","fRg","fCel","fEmail","fOrgao","fMatricula","fCargo","fLocal","fEnd","fNum","fComp","fBairro","fCidade","fCep","fConsultor"].forEach(function(id){document.getElementById(id).value=""});
+  document.getElementById("fTermo").checked = false;
+  document.getElementById("fDesconto").checked = false;
+  switchAdminPane("adm-lista", document.getElementById("adm-menu-lista"));
+  toast("Associado cadastrado com sucesso!");
+}
+
+/* ================== CHATBOT ================== */
+var chatOpen = false, chatTyping = false;
+
+var chatFlow = {
+  inicio: {
+    msg: "Olá! 👋 Sou a assistente virtual da AJUBAHIA. Como posso te ajudar hoje?",
+    options: [
+      ["Quero me associar", "associar"],
+      ["Benefícios do plano", "beneficios"],
+      ["Problemas para entrar", "login"],
+      ["Mensalidade e desconto", "mensalidade"],
+      ["Falar com atendente", "humano"]
+    ]
+  },
+  associar: {
+    msg: "Ótimo! A filiação é 100% digital e leva menos de 5 minutos. Você é servidor público estadual ou municipal da Bahia?",
+    options: [
+      ["Sim, sou servidor", "associar_sim"],
+      ["Ainda não sou", "associar_nao"],
+      ["Quais documentos preciso?", "documentos"],
+      ["Voltar ao início", "inicio"]
+    ]
+  },
+  associar_sim: {
+    msg: "Perfeito! Toque em “Associe-se agora” na tela inicial, informe CPF, matrícula e órgão, escolha o plano e confirme o código enviado por SMS. A aprovação sai em até 48h úteis.",
+    options: [["Quais documentos preciso?", "documentos"], ["Ver os planos", "mensalidade"], ["Voltar ao início", "inicio"]]
+  },
+  associar_nao: {
+    msg: "Sem problema! A AJUBAHIA é exclusiva para servidores públicos estaduais e municipais da Bahia, mas dependentes diretos (cônjuge e filhos) entram pelo plano familiar do titular.",
+    options: [["Ver os planos", "mensalidade"], ["Voltar ao início", "inicio"]]
+  },
+  documentos: {
+    msg: "Você vai precisar de: RG e CPF, comprovante de vínculo (contracheque ou matrícula), comprovante de residência e um telefone com WhatsApp ativo. Tudo pode ser enviado por foto.",
+    options: [["Quero me associar", "associar_sim"], ["Voltar ao início", "inicio"]]
+  },
+  beneficios: {
+    msg: "Nossos associados contam com rede médica e odontológica, assistência jurídica, seguro de vida, auxílio funeral, clube de descontos e telemedicina 24h. Sobre qual deles quer saber mais?",
+    options: [
+      ["Saúde e telemedicina", "ben_saude"],
+      ["Assistência jurídica", "ben_juridico"],
+      ["Clube de descontos", "ben_descontos"],
+      ["Voltar ao início", "inicio"]
+    ]
+  },
+  ben_saude: {
+    msg: "Você tem consultas com valores reduzidos na rede credenciada, exames com desconto e telemedicina 24 horas direto pelo app — sem carência para orientação médica.",
+    options: [["Ver outros benefícios", "beneficios"], ["Voltar ao início", "inicio"]]
+  },
+  ben_juridico: {
+    msg: "A assistência jurídica cobre orientação trabalhista e previdenciária ligada ao serviço público, além de acompanhamento de processos administrativos. O primeiro atendimento é gratuito.",
+    options: [["Ver outros benefícios", "beneficios"], ["Falar com atendente", "humano"]]
+  },
+  ben_descontos: {
+    msg: "O clube de vantagens oferece descontos em farmácias, óticas, faculdades, academias e lojas parceiras em toda a Bahia. É só apresentar sua carteirinha digital do app.",
+    options: [["Ver outros benefícios", "beneficios"], ["Voltar ao início", "inicio"]]
+  },
+  login: {
+    msg: "Vamos resolver. Qual é a situação?",
+    options: [
+      ["Esqueci minha senha", "login_senha"],
+      ["Não recebi o código SMS", "login_sms"],
+      ["Cadastro não encontrado", "login_cadastro"],
+      ["Voltar ao início", "inicio"]
+    ]
+  },
+  login_senha: {
+    msg: "Na tela de login toque em “Acessar Conta”, informe seu CPF e solicite um novo código: enviamos um link de redefinição por SMS e e-mail em poucos segundos.",
+    options: [["Ainda não consegui", "humano"], ["Voltar ao início", "inicio"]]
+  },
+  login_sms: {
+    msg: "Confira se o número cadastrado está correto e aguarde 60 segundos antes de tocar em “Gerar outro código”. Em áreas com sinal fraco o SMS pode demorar até 5 minutos.",
+    options: [["Ainda não consegui", "humano"], ["Voltar ao início", "inicio"]]
+  },
+  login_cadastro: {
+    msg: "Isso costuma acontecer quando a ficha ainda está em análise ou o CPF foi digitado com outro número. Posso pedir uma verificação manual da sua ficha.",
+    options: [["Sim, verificar", "humano"], ["Voltar ao início", "inicio"]]
+  },
+  mensalidade: {
+    msg: "Temos três planos: Familiar Essencial R$ 65,00, Individual Premium R$ 89,00 e Familiar Premium R$ 129,00. O valor é descontado em folha, com autorização assinada na filiação.",
+    options: [
+      ["Como cancelar o desconto?", "cancelar"],
+      ["Quero me associar", "associar_sim"],
+      ["Voltar ao início", "inicio"]
+    ]
+  },
+  cancelar: {
+    msg: "O associado pode solicitar o desligamento a qualquer momento, sem multa. O pedido é feito pelo app em “Minha Conta” e o desconto cessa na folha seguinte.",
+    options: [["Falar com atendente", "humano"], ["Voltar ao início", "inicio"]]
+  },
+  humano: {
+    msg: "Certo! Nossa equipe atende de segunda a sexta, das 8h às 17h, pelo WhatsApp (75) 99999-0000. Já registrei seu contato e um consultor vai te chamar.",
+    options: [["Obrigado!", "fim"], ["Voltar ao início", "inicio"]]
+  },
+  fim: {
+    msg: "Eu que agradeço! 💙 Se precisar de mais alguma coisa, é só me chamar aqui no chat.",
+    options: [["Voltar ao início", "inicio"]]
+  }
+};
+
+function toggleChat(){
+  chatOpen = !chatOpen;
+  document.getElementById("chatPanel").classList.toggle("show", chatOpen);
+  document.getElementById("chatFab").classList.toggle("active", chatOpen);
+  if(chatOpen && !document.getElementById("chatBody").dataset.started){
+    document.getElementById("chatBody").dataset.started = "1";
+    chatGo("inicio", true);
+  }
+}
+
+function chatBubble(text, who){
+  var body = document.getElementById("chatBody");
+  var el = document.createElement("div");
+  el.className = "chat-msg " + who;
+  el.innerHTML = "<span>" + text + "</span>";
+  body.appendChild(el);
+  body.scrollTop = body.scrollHeight;
+  return el;
+}
+
+function chatGo(key, skipUser, label){
+  if(chatTyping) return;
+  var node = chatFlow[key];
+  if(!node) return;
+  if(!skipUser && label) chatBubble(label, "user");
+  var opts = document.getElementById("chatOptions");
+  opts.innerHTML = "";
+  chatTyping = true;
+  var typing = chatBubble('<i class="chat-dot"></i><i class="chat-dot"></i><i class="chat-dot"></i>', "bot typing");
+  setTimeout(function(){
+    typing.remove();
+    chatBubble(node.msg, "bot");
+    chatTyping = false;
+    node.options.forEach(function(o){
+      var b = document.createElement("button");
+      b.className = "chat-opt";
+      b.textContent = o[0];
+      b.onclick = function(){ chatGo(o[1], false, o[0]); };
+      opts.appendChild(b);
+    });
+    document.getElementById("chatBody").scrollTop = 99999;
+  }, 620);
+}
+</script>
+
+<style>
+/* ====== CORREÇÃO DE MARGENS / ÁREAS SEGURAS ====== */
+.admin-main{ padding: 16px 16px 84px; scroll-padding-top: 12px; }
+.admin-header{ padding: 44px 16px 14px; flex-shrink:0; }
+.admin-drawer{ padding: 46px 14px 26px; }
+.dashboard-content, .tab-content{ padding-bottom: 96px !important; }
+.overlay{ padding: 60px 16px 26px; align-items:center; }
+.modal{ max-height: calc(100% - 24px); }
+.toast{ bottom: 34px; z-index: 10050; }
+.hero-actions-panel{ bottom: 58px; }
+.bottom{ padding-bottom: 16px; }
+
+/* ====== CHATBOT ====== */
+.chat-fab{
+  position:absolute; z-index:10000; right:16px; top:18px;
+  width:52px; height:52px; border-radius:50%; border:1px solid rgba(255,255,255,.25);
+  background:linear-gradient(135deg,var(--red2),var(--red-dark));
+  box-shadow:0 12px 28px rgba(223,37,45,.45); cursor:pointer;
+  display:grid; place-items:center; transition:transform .28s cubic-bezier(.16,1,.3,1), box-shadow .28s;
+}
+.chat-fab svg{ width:23px; height:23px; }
+.chat-fab:hover{ transform:translateY(-3px) scale(1.04); }
+.chat-fab.active{ transform:rotate(8deg) scale(.94); }
+.chat-fab-dot{ position:absolute; top:4px; right:4px; width:10px; height:10px; border-radius:50%; background:var(--green); border:2px solid #0b1b2b; }
+
+.chat-panel{
+  position:absolute; z-index:10001; left:14px; right:14px; bottom:80px; top:96px;
+  display:flex; flex-direction:column; overflow:hidden;
+  background:#f6f9fc; color:var(--text-dark);
+  border-radius:22px; border:1px solid rgba(255,255,255,.25);
+  box-shadow:0 26px 60px rgba(0,0,0,.55);
+  opacity:0; visibility:hidden; transform:translateY(18px) scale(.97);
+  transition:.32s cubic-bezier(.16,1,.3,1);
+}
+.chat-panel.show{ opacity:1; visibility:visible; transform:translateY(0) scale(1); }
+.chat-head{ display:flex; align-items:center; gap:10px; padding:12px 14px; background:linear-gradient(135deg,#031a2e,#07549a); color:#fff; }
+.chat-avatar{ width:34px; height:34px; border-radius:50%; background:linear-gradient(135deg,var(--red2),var(--red)); display:grid; place-items:center; font-size:11px; font-weight:900; }
+.chat-head-txt strong{ display:block; font-size:12.5px; font-weight:900; }
+.chat-head-txt small{ font-size:9px; color:#a5c2d9; font-weight:700; display:flex; align-items:center; gap:5px; }
+.chat-online{ width:6px; height:6px; border-radius:50%; background:var(--green); box-shadow:0 0 8px var(--green); }
+.chat-close{ margin-left:auto; background:rgba(255,255,255,.14); border:none; color:#fff; width:26px; height:26px; border-radius:50%; cursor:pointer; font-size:12px; }
+.chat-body{ flex:1; overflow-y:auto; padding:14px; display:flex; flex-direction:column; gap:9px; }
+.chat-msg{ display:flex; }
+.chat-msg span{ max-width:82%; padding:9px 12px; border-radius:16px; font-size:11.5px; line-height:1.5; font-weight:600; }
+.chat-msg.bot span{ background:#fff; border:1px solid var(--gray-border); border-bottom-left-radius:6px; color:#1e293b; box-shadow:0 6px 14px rgba(15,23,42,.06); }
+.chat-msg.user{ justify-content:flex-end; }
+.chat-msg.user span{ background:linear-gradient(135deg,var(--blue),var(--blue-accent)); color:#fff; border-bottom-right-radius:6px; }
+.chat-msg.typing span{ display:flex; gap:4px; align-items:center; padding:11px 14px; }
+.chat-dot{ width:5px; height:5px; border-radius:50%; background:#94a3b8; display:inline-block; animation:chatBlink 1s infinite; }
+.chat-dot:nth-child(2){ animation-delay:.15s } .chat-dot:nth-child(3){ animation-delay:.3s }
+@keyframes chatBlink{ 0%,60%,100%{opacity:.25; transform:translateY(0)} 30%{opacity:1; transform:translateY(-3px)} }
+.chat-options{ display:flex; flex-wrap:wrap; gap:6px; padding:10px 12px 14px; border-top:1px solid var(--gray-border); background:#fff; }
+.chat-opt{
+  border:1px solid rgba(7,84,154,.3); background:rgba(7,84,154,.06); color:var(--blue);
+  font-family:inherit; font-size:10.5px; font-weight:800; padding:8px 11px; border-radius:999px; cursor:pointer; transition:.2s;
+}
+.chat-opt:hover{ background:var(--blue); color:#fff; border-color:var(--blue); transform:translateY(-1px); }
+</style>
+</body>
+
+</html>
