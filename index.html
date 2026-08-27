@@ -1088,6 +1088,118 @@ h1 {
 .internal-app-stat strong{display:block;margin-top:5px;font-size:14px}
 
 
+/* ====== AGENDAMENTO DE ASSISTÊNCIAS ====== */
+.schedule-step{display:flex;flex-direction:column;gap:11px}
+.schedule-intro{font-size:10.5px;line-height:1.5;color:#475569}
+.schedule-label{font-size:10px;font-weight:900;color:var(--navy);text-transform:uppercase;letter-spacing:.55px}
+.schedule-service-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.schedule-service{
+  border:1px solid #dbeafe;background:#f8fafc;border-radius:13px;padding:10px;
+  cursor:pointer;text-align:left;transition:.2s ease;min-height:68px;
+}
+.schedule-service:hover{border-color:#38bdf8;transform:translateY(-1px);box-shadow:0 5px 14px rgba(7,84,154,.08)}
+.schedule-service.urgent{border-color:#fecaca;background:#fff7f7}
+.schedule-service strong{display:block;color:var(--navy);font-size:10.5px;line-height:1.2;margin-bottom:4px}
+.schedule-service span{display:block;color:#64748b;font-size:8.5px;line-height:1.35}
+.schedule-service .urgent-badge{
+  display:inline-block;margin-top:5px;padding:2px 6px;border-radius:999px;
+  background:#fee2e2;color:#b91c1c;font-size:6.5px;font-weight:900;text-transform:uppercase;
+}
+.schedule-calendar{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.schedule-day{
+  border:1px solid #e2e8f0;background:#fff;border-radius:12px;padding:9px;cursor:pointer;
+  text-align:left;transition:.2s ease;position:relative;
+}
+.schedule-day:hover{border-color:#38bdf8;box-shadow:0 5px 12px rgba(7,84,154,.08)}
+.schedule-day.disabled{opacity:.52;background:#f1f5f9;cursor:not-allowed}
+.schedule-day.selected{border-color:var(--red2);background:#fff5f5;box-shadow:0 0 0 2px rgba(240,68,59,.1)}
+.schedule-day .day-name{font-size:8px;font-weight:900;color:#64748b;text-transform:uppercase}
+.schedule-day .day-number{font-size:13px;font-weight:950;color:var(--navy);margin:2px 0}
+.schedule-day .availability{font-size:7.5px;font-weight:800}
+.schedule-day.available .availability{color:#047857}
+.schedule-day.disabled .availability{color:#b91c1c}
+.schedule-people{display:flex;flex-direction:column;gap:8px}
+.schedule-person{
+  border:1px solid #e2e8f0;background:#fff;border-radius:13px;padding:10px;
+  display:flex;align-items:center;gap:10px;cursor:pointer;transition:.2s ease;
+}
+.schedule-person:hover{border-color:#38bdf8;transform:translateY(-1px)}
+.schedule-person.selected{border-color:var(--red2);background:#fff5f5;box-shadow:0 0 0 2px rgba(240,68,59,.1)}
+.schedule-avatar{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#07549a,#0284c7);color:#fff;display:grid;place-items:center;font-size:10px;font-weight:900;flex:0 0 34px}
+.schedule-person-info strong{display:block;color:var(--navy);font-size:10.5px}
+.schedule-person-info span{display:block;color:#64748b;font-size:8px;margin-top:2px}
+.schedule-slots{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.schedule-slot{
+  border:1px solid #dbeafe;background:#f8fafc;border-radius:10px;padding:9px 5px;
+  font-size:9px;font-weight:900;color:var(--navy);cursor:pointer;text-align:center;transition:.2s ease;
+}
+.schedule-slot:hover{border-color:#38bdf8;background:#eff6ff}
+.schedule-slot.selected{border-color:var(--red2);background:var(--red2);color:#fff}
+.schedule-summary{
+  background:#f0f9ff;border:1px solid #bae6fd;border-radius:13px;padding:11px;
+}
+.schedule-summary strong{display:block;color:var(--navy);font-size:10.5px;margin-bottom:4px}
+.schedule-summary p{font-size:9px;color:#475569;line-height:1.45;margin:0}
+.schedule-empty{
+  padding:14px;border-radius:13px;background:#fff7f7;border:1px solid #fecaca;
+  color:#991b1b;font-size:9.5px;font-weight:800;line-height:1.4;text-align:center;
+}
+.schedule-back{
+  width:100%;border:1px solid #cbd5e1;background:#f8fafc;color:#334155;border-radius:11px;
+  padding:9px;font-size:9.5px;font-weight:900;cursor:pointer;
+}
+.schedule-confirm{margin-top:2px}
+@media(max-width:350px){
+  .schedule-service-grid,.schedule-calendar{grid-template-columns:1fr}
+  .schedule-slots{grid-template-columns:repeat(2,1fr)}
+}
+
+
+.schedule-my-appointment{
+  width:100%;margin-top:8px;border:1px solid #0ea5e9;background:#eff6ff;color:#07549a;
+  border-radius:11px;padding:9px;font-size:9.5px;font-weight:900;cursor:pointer;
+}
+.schedule-my-appointment:hover{background:#e0f2fe}
+.schedule-cancel{
+  width:100%;margin-top:8px;border:1px solid #fecaca;background:#fff1f2;color:#b91c1c;
+  border-radius:11px;padding:9px;font-size:9.5px;font-weight:900;cursor:pointer;
+}
+.schedule-cancel:hover{background:#fee2e2}
+
+.funerario-contact-box{margin-top:12px;padding:12px;border-radius:13px;background:#f8fafc;border:1px solid #dbeafe;text-align:center;}
+.funerario-contact-box span{display:block;color:#475569;font-size:8.5px;font-weight:800;margin-bottom:5px;}
+.funerario-contact-box strong{display:block;color:var(--navy);font-size:16px;font-weight:950;letter-spacing:.3px;}
+.funerario-contact-box small{display:block;color:#64748b;font-size:7.5px;line-height:1.4;margin-top:5px;}
+.funerario-whatsapp{margin-top:10px;}
+
+
+/* ====== CENTRAL DE BENEFÍCIOS ADMINISTRATIVA ====== */
+.benefit-admin-grid{display:grid;grid-template-columns:1fr;gap:12px}
+.benefit-admin-card{background:#fff;border:1px solid var(--gray-border);border-radius:18px;padding:14px;box-shadow:0 8px 20px rgba(15,23,42,.06);margin-bottom:12px}
+.benefit-admin-card h3{margin:0 0 4px;color:var(--navy);font-size:14px}
+.benefit-admin-card p{margin:0 0 12px;color:var(--text-muted);font-size:9.5px;line-height:1.45}
+.benefit-admin-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.benefit-admin-btn{border:1px solid #dbeafe;background:#f8fafc;color:var(--navy);border-radius:11px;padding:10px;font-size:9.5px;font-weight:900;cursor:pointer}
+.benefit-admin-btn.primary{background:#07549a;color:#fff;border-color:#07549a}
+.benefit-admin-btn.danger{background:#fff1f2;color:#b91c1c;border-color:#fecaca}
+.benefit-admin-btn:hover{filter:brightness(.98);transform:translateY(-1px)}
+.benefit-admin-form{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.benefit-admin-form .full{grid-column:1/-1}
+.benefit-admin-form label{display:block;font-size:8.5px;font-weight:900;text-transform:uppercase;color:var(--text-muted);margin-bottom:4px}
+.benefit-admin-form select,.benefit-admin-form input{width:100%;padding:9px;border:1px solid var(--gray-border);border-radius:10px;background:#f8fafc;color:var(--navy);font:inherit;font-size:10px}
+.admin-availability-list,.admin-agenda-list{display:flex;flex-direction:column;gap:8px}
+.admin-availability-row,.admin-agenda-row{border:1px solid var(--gray-border);border-radius:12px;padding:10px;background:#f8fafc}
+.admin-availability-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.admin-availability-row strong,.admin-agenda-row strong{font-size:10px;color:var(--navy)}
+.admin-availability-row small,.admin-agenda-row small{display:block;font-size:8px;color:var(--text-muted);line-height:1.45;margin-top:2px}
+.admin-mini-actions{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}
+.admin-mini-actions button{border:1px solid #dbeafe;background:#fff;color:#07549a;border-radius:8px;padding:6px 8px;font-size:7.5px;font-weight:900;cursor:pointer}
+.admin-mini-actions button.cancel{color:#b91c1c;border-color:#fecaca;background:#fff7f7}
+.pdf-actions{display:flex;gap:8px;margin-top:12px}
+.pdf-actions button{flex:1;border:0;border-radius:11px;padding:10px;font-size:9px;font-weight:900;cursor:pointer}
+.pdf-primary{background:#07549a;color:#fff}.pdf-secondary{background:#f1f5f9;color:#334155}
+@media(max-width:600px){.benefit-admin-form{grid-template-columns:1fr}.benefit-admin-form .full{grid-column:auto}.benefit-admin-actions{grid-template-columns:1fr}}
+
 /* ====== ÁREA ADMINISTRATIVA ====== */
 .btn-admin-login{display:flex;align-items:center;justify-content:center;gap:6px;width:auto;margin:14px auto 0;padding:6px 10px;border:none;background:transparent;color:#94a3b8;font-weight:700;font-size:10px;letter-spacing:.3px;cursor:pointer;opacity:.75;transition:.25s;border-bottom:1px solid transparent}
 .btn-admin-login:hover{color:var(--blue);opacity:1;border-bottom-color:rgba(7,84,154,.35)}
@@ -1217,6 +1329,21 @@ h1{ text-shadow: 0 2px 12px rgba(0,0,0,.35); }
 @media (prefers-reduced-motion: reduce){
   *{ animation-duration:.01ms !important; transition-duration:.01ms !important; }
 }
+
+/* ====== PAINEL DO VENDEDOR ====== */
+.vendor-layout{position:absolute;inset:0;z-index:260;background:#eef2f7;color:var(--text-dark);display:none;flex-direction:column;overflow:hidden}
+.vendor-layout.show{display:flex}
+.vendor-header{display:flex;align-items:center;gap:10px;padding:38px 14px 12px;background:linear-gradient(135deg,#07549a,#0284c7);color:#fff;box-shadow:0 6px 18px rgba(3,26,46,.35);z-index:5}
+.vendor-header .btn-hamburger{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);color:#fff;width:34px;height:34px;border-radius:10px;font-size:16px;cursor:pointer}
+.vendor-title{font-size:13px;font-weight:900;line-height:1.1}.vendor-title small{display:block;font-size:8px;letter-spacing:1px;color:#cbe7f7;font-weight:800;margin-top:2px}
+.vendor-avatar{margin-left:auto;width:34px;height:34px;border-radius:50%;background:#fff;color:#07549a;display:grid;place-items:center;font-size:11px;font-weight:950}
+.vendor-main{flex:1;overflow:auto;padding:14px}.vendor-pane{display:none}.vendor-pane.active{display:block}
+.vendor-stat-hero{background:linear-gradient(135deg,#07549a,#0284c7);color:#fff;border-radius:18px;padding:16px;box-shadow:0 10px 28px rgba(7,84,154,.22);margin-bottom:12px}.vendor-stat-hero small{font-size:9px;font-weight:800;opacity:.85}.vendor-stat-hero .big{font-size:34px;font-weight:950;line-height:1;margin:5px 0}.vendor-stat-hero p{font-size:9px;margin:0;opacity:.9}
+.vendor-demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.vendor-demo-card{background:#fff;border:1px solid var(--gray-border);border-radius:14px;padding:12px;cursor:pointer}.vendor-demo-card strong{display:block;color:var(--navy);font-size:10px}.vendor-demo-card small{display:block;color:var(--text-muted);font-size:8px;line-height:1.4;margin-top:4px}
+.vendor-drawer{position:absolute;left:0;top:0;bottom:0;width:min(290px,86%);background:#fff;z-index:8;transform:translateX(-105%);transition:.25s;box-shadow:10px 0 30px rgba(0,0,0,.15);padding:16px}.vendor-drawer.show{transform:translateX(0)}.vendor-mask{position:absolute;inset:0;background:rgba(3,15,30,.5);display:none;z-index:7}.vendor-mask.show{display:block}.vendor-item{padding:11px;border-radius:10px;font-size:10px;font-weight:900;color:#334155;cursor:pointer;margin:3px 0}.vendor-item.active{background:#eaf5ff;color:#07549a}.vendor-item.logout{color:#b91c1c;margin-top:18px}
+.vendor-demo-modal{position:fixed;inset:0;background:rgba(3,15,30,.68);display:none;align-items:center;justify-content:center;padding:18px;z-index:99999}.vendor-demo-modal.show{display:flex}.vendor-demo-box{width:min(500px,100%);background:#fff;border-radius:20px;padding:18px}.vendor-demo-box h3{margin:0;color:var(--navy);font-size:16px}.vendor-demo-box p{font-size:10px;color:#64748b;line-height:1.55}.vendor-demo-box button{width:100%;margin-top:10px}
+@media(max-width:600px){.vendor-demo-grid{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -1808,9 +1935,9 @@ h1{ text-shadow: 0 2px 12px rgba(0,0,0,.35); }
     <div class="overlay" id="overlayAdminLogin">
       <div class="modal">
         <button class="close" onclick="closeAdminLogin()">×</button>
-        <div class="modal-tag" style="background:linear-gradient(135deg,#07549a,#0284c7)">ÁREA ADMINISTRATIVA</div>
-        <h2>Acesso do Gestor</h2>
-        <p>Restrito à equipe AJUBAHIA.</p>
+        <div class="modal-tag" style="background:linear-gradient(135deg,#07549a,#0284c7)">ÁREA RESTRITA</div>
+        <h2>Acesso Administrativo</h2>
+        <p>Entre como administrador ou vendedor.</p>
         <div class="form-group">
           <label for="adminUser">Usuário / CPF do gestor: *</label>
           <input type="text" id="adminUser" placeholder="admin.ajubahia">
@@ -1843,6 +1970,7 @@ h1{ text-shadow: 0 2px 12px rgba(0,0,0,.35); }
         <div class="admin-item active" id="adm-menu-painel" onclick="switchAdminPane('adm-painel', this)"><span>📊</span> Painel Geral</div>
         <div class="admin-item" id="adm-menu-cadastro" onclick="switchAdminPane('adm-cadastro', this)"><span>📝</span> Cadastrar Associado</div>
         <div class="admin-item" id="adm-menu-lista" onclick="switchAdminPane('adm-lista', this)"><span>👥</span> Associados</div>
+        <div class="admin-item" id="adm-menu-beneficios" onclick="switchAdminPane('adm-beneficios', this); renderBenefitAdmin()"><span>⚙️</span> Central de Benefícios</div>
         <div class="admin-item logout" onclick="logoutAdmin()"><span>🚪</span> Sair do Painel</div>
       </aside>
 
@@ -1939,8 +2067,125 @@ h1{ text-shadow: 0 2px 12px rgba(0,0,0,.35); }
             <div id="assocList"></div>
           </div>
         </section>
+        <section class="admin-pane" id="adm-beneficios">
+          <div class="admin-section-title" style="margin-top:0">Central de Benefícios</div>
+          <div class="benefit-admin-card">
+            <h3>⚖️ Assistência Jurídica</h3>
+            <p>Controle os dias, profissionais e horários do atendimento jurídico. As alterações refletem na agenda do aplicativo.</p>
+            <div class="benefit-admin-actions">
+              <button class="benefit-admin-btn primary" onclick="openBenefitAdminConfig('juridico')">GERENCIAR JURÍDICO</button>
+              <button class="benefit-admin-btn" onclick="openManualAppointment('juridico')">＋ AGENDAR PELO ADMIN</button>
+            </div>
+          </div>
+          <div class="benefit-admin-card">
+            <h3>🧾 Assistência Contábil</h3>
+            <p>Controle os dias, profissionais e horários do atendimento contábil. As alterações refletem na agenda do aplicativo.</p>
+            <div class="benefit-admin-actions">
+              <button class="benefit-admin-btn primary" onclick="openBenefitAdminConfig('contabil')">GERENCIAR CONTÁBIL</button>
+              <button class="benefit-admin-btn" onclick="openManualAppointment('contabil')">＋ AGENDAR PELO ADMIN</button>
+            </div>
+          </div>
+          <div class="benefit-admin-card">
+            <h3>📅 Agenda Geral</h3>
+            <p>Todos os agendamentos feitos pelo aplicativo e pelo administrador aparecem aqui.</p>
+            <div class="admin-agenda-list" id="adminAgendaList"></div>
+          </div>
+        </section>
       </main>
     </div>
+
+    <!-- PAINEL DO VENDEDOR -->
+    <div class="vendor-layout" id="vendorView">
+      <div class="vendor-mask" id="vendorMask" onclick="closeVendorDrawer()"></div>
+      <aside class="vendor-drawer" id="vendorDrawer">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+          <div><strong style="color:#07549a;font-size:12px">AJUBAHIA</strong><small style="display:block;color:#64748b;font-size:8px;font-weight:800">PAINEL DO VENDEDOR</small></div>
+          <button onclick="closeVendorDrawer()" style="border:0;background:#fee2e2;color:#b91c1c;border-radius:50%;width:30px;height:30px">✕</button>
+        </div>
+        <div class="vendor-item active" onclick="switchVendorPane('ven-inicio',this)">🏠 Início</div>
+        <div class="vendor-item" onclick="switchVendorPane('ven-cadastro',this)">📝 Ficha de Cadastro</div>
+        <div class="vendor-item" onclick="switchVendorPane('ven-meus',this)">👥 Meus Associados</div>
+        <div class="vendor-item logout" onclick="logoutVendor()">🚪 Sair</div>
+      </aside>
+      <header class="vendor-header">
+        <button class="btn-hamburger" onclick="openVendorDrawer()">☰</button>
+        <div class="vendor-title">Painel do Vendedor<small>AJUBAHIA · ATENDIMENTO</small></div>
+        <div class="vendor-avatar">VE</div>
+      </header>
+      <main class="vendor-main">
+        <section class="vendor-pane active" id="ven-inicio">
+          <div class="vendor-stat-hero"><small>Meus associados cadastrados</small><div class="big" id="vendorAssocCount">0</div><p>Você visualiza somente os cadastros realizados por você.</p></div>
+          <div class="admin-card" style="margin-bottom:12px"><div class="admin-section-title" style="margin-top:0">Demo do aplicativo do associado</div><p style="font-size:9px;color:#64748b;line-height:1.5">Use esta área para apresentar ao cliente uma prévia dos benefícios disponíveis no aplicativo.</p><div class="vendor-demo-grid" id="vendorDemoGrid"></div></div>
+          <button class="benefit-admin-btn primary" style="width:100%;padding:12px" onclick="switchVendorPane('ven-cadastro',document.querySelector('.vendor-item:nth-of-type(3)'))">＋ NOVO CADASTRO</button>
+        </section>
+        <section class="vendor-pane" id="ven-cadastro">
+          <div class="admin-card">
+            <div class="modal-tag" style="background:linear-gradient(135deg,var(--red2),var(--red-dark))">FICHA DE CADASTRO</div>
+            <h3 style="font-size:14px;font-weight:900;color:var(--navy);margin:8px 0 2px">Cadastro do Associado AJUBAHIA</h3>
+            <p style="font-size:10px;color:var(--text-muted)">Área de atendimento do vendedor</p>
+
+            <div class="ficha-legend">Identificação</div>
+            <div class="ficha-grid">
+              <div class="ficha-field full"><label>Nome</label><input id="vNome" placeholder="Nome completo"></div>
+              <div class="ficha-field"><label>Sexo</label><select id="vSexo"><option>Masculino</option><option>Feminino</option></select></div>
+              <div class="ficha-field"><label>Data de nascimento</label><input id="vNasc" placeholder="00/00/0000"></div>
+              <div class="ficha-field"><label>Estado civil</label><select id="vEstCivil"><option>Solteiro(a)</option><option>Casado(a)</option><option>Divorciado(a)</option><option>Viúvo(a)</option><option>União estável</option></select></div>
+              <div class="ficha-field"><label>CPF</label><input id="vCpf" placeholder="000.000.000-00"></div>
+              <div class="ficha-field"><label>RG</label><input id="vRg" placeholder="00.000.000-00"></div>
+              <div class="ficha-field"><label>Celular</label><input id="vCel" placeholder="(71) 99999-9999"></div>
+              <div class="ficha-field full"><label>E-mail</label><input id="vEmail" placeholder="email@exemplo.com"></div>
+            </div>
+
+            <div class="ficha-legend">Vínculo funcional</div>
+            <div class="ficha-grid">
+              <div class="ficha-field"><label>Servidor</label><select id="vVinculo"><option>Municipal</option><option>Estadual</option></select></div>
+              <div class="ficha-field"><label>Órgão</label><input id="vOrgao" placeholder="Órgão / Secretaria"></div>
+              <div class="ficha-field"><label>Matrícula</label><input id="vMatricula" placeholder="000000-0"></div>
+              <div class="ficha-field"><label>Função / Cargo</label><input id="vCargo" placeholder="Cargo"></div>
+              <div class="ficha-field full"><label>Local de trabalho</label><input id="vLocal" placeholder="Unidade / lotação"></div>
+            </div>
+
+            <div class="ficha-legend">Endereço</div>
+            <div class="ficha-grid">
+              <div class="ficha-field full"><label>Endereço</label><input id="vEnd" placeholder="Rua / Avenida"></div>
+              <div class="ficha-field"><label>Nº</label><input id="vNum" placeholder="000"></div>
+              <div class="ficha-field"><label>Complemento</label><input id="vComp" placeholder="Apto / Bloco"></div>
+              <div class="ficha-field"><label>Bairro</label><input id="vBairro" placeholder="Bairro"></div>
+              <div class="ficha-field"><label>Cidade</label><input id="vCidade" placeholder="Cidade"></div>
+              <div class="ficha-field"><label>CEP</label><input id="vCep" placeholder="00000-000"></div>
+              <div class="ficha-field"><label>Consultor</label><input id="vConsultor" placeholder="Nome do consultor"></div>
+            </div>
+
+            <div class="ficha-legend">Margem consignável</div>
+            <div class="margin-calc">
+              <div class="margin-calc-head"><strong>Margem disponível</strong><button type="button" class="btn-calc-margin" onclick="calcularMargemVendedor()">CALCULAR MARGEM</button></div>
+              <div class="margin-result"><small id="vendorMarginCalcLabel">Ainda não calculada</small><span class="margin-value" id="vendorMarginValue">R$ 0,00</span></div>
+              <div class="margin-note" id="vendorMarginCalcNote">Clique em “CALCULAR MARGEM” para gerar a margem disponível antes de escolher o plano.</div>
+            </div>
+
+            <div class="ficha-legend">Plano</div>
+            <div class="plan-pick">
+              <label class="vendor-plan-option"><input type="radio" name="vPlano" value="Plano R$ 79,00/mês" data-value="79"> Plano R$ 79,00/mês — Acesso completo + Carteira digital</label>
+              <label class="vendor-plan-option"><input type="radio" name="vPlano" value="Plano R$ 65,00/mês" data-value="65"> Plano R$ 65,00/mês — Assistência Jurídica + Telemedicina</label>
+              <label class="vendor-plan-option"><input type="radio" name="vPlano" value="Plano R$ 49,00/mês" data-value="49"> Plano R$ 49,00/mês — Assistência básica e Descontos</label>
+            </div>
+
+            <div class="ficha-legend">Termo de filiação</div>
+            <div class="termo-box">
+              Pelo presente Termo o associado acima qualificado declara e efetiva a sua admissão voluntária ao quadro de associado beneficiário da ASSOCIAÇÃO DOS SERVIDORES PÚBLICOS ESTADUAIS E MUNICIPAIS DO ESTADO DA BAHIA — AJUBAHIA, CNPJ nº 13.109.412/0001-06, com sede na Avenida Rodrigues Lima, 117, Sala 04, Centro, Alagoinhas/BA. O associado manifesta ciência e concordância com o Estatuto Social, o Regimento Interno e demais normas internas, ciente de que a vinculação é associativa e não obrigatória, podendo ser cancelada a qualquer tempo mediante solicitação formal. Autoriza o desconto em folha de pagamento, em favor da AJUBAHIA, da mensalidade de contribuição associativa e dos benefícios assistenciais expressamente contratados. Fica eleito o foro de Salvador/BA.
+            </div>
+            <label class="check-line"><input type="checkbox" id="vTermo"> Li e concordo com o Termo de Filiação.</label>
+            <label class="check-line"><input type="checkbox" id="vDesconto"> Autorizo o desconto em folha de pagamento.</label>
+            <button class="btn-admin-save" onclick="salvarFichaVendedor()">SALVAR CADASTRO</button>
+          </div>
+        </section>
+        <section class="vendor-pane" id="ven-meus">
+          <div class="admin-card"><div class="admin-section-title" style="margin-top:0">Meus associados</div><div id="vendorAssocList"></div></div>
+        </section>
+      </main>
+    </div>
+
+    <div class="vendor-demo-modal" id="vendorDemoModal" onclick="if(event.target===this)closeVendorDemo()"><div class="vendor-demo-box"><h3 id="vendorDemoTitle"></h3><p id="vendorDemoText"></p><button class="benefit-admin-btn primary" onclick="closeVendorDemo()">FECHAR</button></div></div>
 
     <div class="admin-detail-overlay" id="adminDetailOverlay" onclick="if(event.target===this)closeAdminDetail()">
       <div class="admin-detail-card">
@@ -1971,6 +2216,9 @@ h1{ text-shadow: 0 2px 12px rgba(0,0,0,.35); }
           <div class="detail-box"><small>Cadastro</small><strong id="detailCadastro">Ativo</strong></div>
           <div class="detail-box"><small>Termo de filiação</small><strong id="detailTermo">Assinado</strong></div>
           <div class="detail-box full"><small>Observações</small><strong id="detailObs">Sem pendências registradas.</strong></div>
+        </div>
+        <div class="pdf-actions">
+          <button class="pdf-primary" onclick="generateAssociatePDF(window.currentAdminAssociateIndex)">📄 GERAR PDF DA FICHA</button>
         </div>
       </div>
     </div>
@@ -2192,6 +2440,8 @@ const slides=[
   }
 ];
 
+const FUNERARIO_TELEFONE = "(75) 99999-0000";
+const FUNERARIO_WHATSAPP = "5575999990000";
 let current=0, timer, targetRedirectUrl = "";
 let selectedPlanValue = null;
 
@@ -2309,14 +2559,16 @@ function openInternalBenefitApp(s){
 
   const templates = {
     juridico: {
-      icon:"⚖️", subtitle:"Orientação jurídica para associados",
-      card:"Solicite atendimento, consulte orientações e acompanhe suas solicitações jurídicas.",
-      action:"Solicitar Atendimento"
+      icon:"⚖️",
+      subtitle:"Orientação jurídica para associados",
+      card:"Agende uma consulta jurídica escolhendo o serviço, o dia, o advogado e o horário.",
+      action:"Agendar Consulta"
     },
     contabil: {
-      icon:"🧾", subtitle:"Serviços contábeis e declaração de IR",
-      card:"Envie seus documentos e acompanhe o atendimento da equipe contábil.",
-      action:"Enviar Documentos"
+      icon:"🧾",
+      subtitle:"Serviços contábeis e orientação fiscal",
+      card:"Agende uma consulta contábil escolhendo o serviço, o dia, o profissional e o horário.",
+      action:"Agendar Consulta"
     },
     consignado: {
       icon:"💳", subtitle:"Consignado e gestão financeira",
@@ -2324,9 +2576,9 @@ function openInternalBenefitApp(s){
       action:"Consultar Margem"
     },
     funerario: {
-      icon:"🛡️", subtitle:"Proteção e assistência familiar",
-      card:"Acesse informações da cobertura e encontre os canais de atendimento da assistência.",
-      action:"Ver Cobertura"
+      icon:"🛡️",
+      subtitle:"Proteção e assistência familiar",
+      card:"O Plano Funerário oferece assistência e orientação à família em situações de falecimento. Para solicitar o atendimento, entre em contato diretamente com a central pelo número indicado abaixo ou fale com o atendimento do plano pelo WhatsApp."
     }
   };
 
@@ -2337,24 +2589,455 @@ function openInternalBenefitApp(s){
   };
 
   title.textContent = s.title;
+
+  if(s.logoKey === "funerario"){
+    content.innerHTML = `
+      <div class="internal-app-hero">
+        <div class="app-icon">${t.icon}</div>
+        <h3>Plano Funerário</h3>
+        <p>${t.subtitle}</p>
+      </div>
+      <div class="internal-app-card">
+        <h4>Como solicitar o atendimento</h4>
+        <p>${t.card}</p>
+        <div class="funerario-contact-box">
+          <span>📞 Atendimento por ligação a cobrar</span>
+          <strong>${FUNERARIO_TELEFONE}</strong>
+          <small>Ligue para este número e solicite o atendimento do Plano Funerário.</small>
+        </div>
+        <button class="internal-app-action funerario-whatsapp" onclick="window.open('https://wa.me/' + FUNERARIO_WHATSAPP + '?text=' + encodeURIComponent('Olá! Sou associado e preciso de atendimento do Plano Funerário.'), '_blank')">
+          💬 FALAR PELO WHATSAPP
+        </button>
+      </div>
+    `;
+    layer.classList.add("show");
+    return;
+  }
+
+  if(s.logoKey === "juridico" || s.logoKey === "contabil"){
+    content.innerHTML = `
+      <div class="internal-app-hero">
+        <div class="app-icon">${t.icon}</div>
+        <h3>${s.title}</h3>
+        <p>${t.subtitle}</p>
+      </div>
+      <div class="internal-app-card">
+        <h4>Agendamento de consulta</h4>
+        <p>${t.card}</p>
+        <button class="internal-app-action" onclick="startSchedule('${s.logoKey}')">${t.action}</button>
+        <button class="schedule-my-appointment" onclick="showMyAppointment('${s.logoKey}')">MEU AGENDAMENTO</button>
+      </div>
+      <div class="internal-app-list">
+        <div class="internal-app-stat"><small>Status</small><strong>Disponível</strong></div>
+        <div class="internal-app-stat"><small>Atendimento</small><strong>Agendado</strong></div>
+      </div>
+    `;
+  } else {
+    content.innerHTML = `
+      <div class="internal-app-hero">
+        <div class="app-icon">${t.icon}</div>
+        <h3>${s.title}</h3>
+        <p>${t.subtitle}</p>
+      </div>
+      <div class="internal-app-card">
+        <h4>Área do benefício</h4>
+        <p>${t.card}</p>
+        <button class="internal-app-action" onclick="toast('${t.action} selecionado!')">${t.action}</button>
+      </div>
+      <div class="internal-app-list">
+        <div class="internal-app-stat"><small>Status</small><strong>Disponível</strong></div>
+        <div class="internal-app-stat"><small>Associado</small><strong>Ativo</strong></div>
+      </div>
+    `;
+  }
+
+  layer.classList.add("show");
+}
+
+/* ====== FLUXO DE AGENDAMENTO JURÍDICO / CONTÁBIL ====== */
+const scheduleData = {
+  juridico: {
+    title:"Assistência Jurídica",
+    icon:"⚖️",
+    serviceLabel:"Qual serviço jurídico você precisa?",
+    services:[
+      ["Endividamento e negociação","Orientação sobre dívidas, acordos e renegociação."],
+      ["Direito do Trabalho","Orientação sobre questões trabalhistas."],
+      ["Direito Administrativo","Questões relacionadas ao vínculo com o serviço público."],
+      ["Previdenciário","Aposentadoria, benefícios e questões previdenciárias."],
+      ["Criminal","Orientação e encaminhamento para situação criminal.","urgent"],
+      ["Família e Sucessões","Divórcio, pensão, guarda e inventário."],
+      ["Consumidor","Problemas com compras, contratos e serviços."],
+      ["Cível","Contratos, cobranças, indenizações e outras questões cíveis."],
+      ["Imobiliário","Aluguel, imóvel, contrato e conflitos de propriedade."],
+      ["Orientação Preventiva","Análise preventiva de documentos e situações jurídicas."]
+    ],
+    professionals:["Pessoa 1","Pessoa 2","Pessoa 3"]
+  },
+  contabil: {
+    title:"Assistência Contábil",
+    icon:"🧾",
+    serviceLabel:"Qual serviço contábil você precisa?",
+    services:[
+      ["Imposto de Renda","Orientação e revisão da declaração de IRPF."],
+      ["Malha Fiscal","Análise de pendências e orientações para regularização."],
+      ["Rendimentos","Esclarecimento sobre rendimentos, informes e tributação."],
+      ["Previdência","Orientação sobre contribuições e questões previdenciárias."],
+      ["Planejamento Tributário","Orientação para organizar obrigações e reduzir riscos."],
+      ["Declaração de Bens","Auxílio na organização e declaração de patrimônio."],
+      ["Deduções","Análise de despesas e possibilidades de dedução."],
+      ["Regularização Fiscal","Orientação sobre pendências e documentos fiscais."],
+      ["Contracheque e Descontos","Análise de descontos e composição de rendimentos."],
+      ["Orientação Financeira","Organização documental e orientação contábil."]
+    ],
+    professionals:["Pessoa 1","Pessoa 2","Pessoa 3"]
+  }
+};
+
+let scheduleState = {
+  type:null, service:null, date:null, professional:null, time:null
+};
+
+let savedAppointments = {
+  juridico: null,
+  contabil: null
+};
+
+function formatAppointmentDate(date){
+  return date.toLocaleDateString("pt-BR", {
+    weekday:"long", day:"2-digit", month:"2-digit", year:"numeric"
+  });
+}
+
+function showMyAppointment(type){
+  const d = scheduleData[type];
+  const appointment = savedAppointments[type];
+
+  if(!appointment){
+    toast("Você ainda não possui um agendamento.");
+    return;
+  }
+
+  const content = document.getElementById("internalAppContent");
+  document.getElementById("internalAppTitle").textContent = d.title;
+
   content.innerHTML = `
     <div class="internal-app-hero">
-      <div class="app-icon">${t.icon}</div>
-      <h3>${s.title}</h3>
-      <p>${t.subtitle}</p>
+      <div class="app-icon">${d.icon}</div>
+      <h3>Meu agendamento</h3>
+      <p>Confira ou altere sua consulta ${type === "juridico" ? "jurídica" : "contábil"}.</p>
     </div>
     <div class="internal-app-card">
-      <h4>Área do benefício</h4>
-      <p>${t.card}</p>
-      <button class="internal-app-action" onclick="toast('${t.action} selecionado!')">${t.action}</button>
-    </div>
-    <div class="internal-app-list">
-      <div class="internal-app-stat"><small>Status</small><strong>Disponível</strong></div>
-      <div class="internal-app-stat"><small>Associado</small><strong>Ativo</strong></div>
+      <div class="schedule-step">
+        <div class="schedule-summary">
+          <strong>${appointment.service}</strong>
+          <p>
+            Data: ${formatAppointmentDate(appointment.date)}<br>
+            Profissional: ${appointment.professional}<br>
+            Horário: ${appointment.time}
+          </p>
+        </div>
+        <button class="internal-app-action" onclick="rescheduleAppointment('${type}')">REMARCAR CONSULTA</button>
+        <button class="schedule-cancel" onclick="cancelAppointment('${type}')">CANCELAR AGENDAMENTO</button>
+        <button class="schedule-back" onclick="openInternalBenefitApp(slides.find(x => x.logoKey === '${type}'))">← Voltar</button>
+      </div>
     </div>
   `;
 
-  layer.classList.add("show");
+  document.getElementById("internalAppLayer").classList.add("show");
+}
+
+function cancelAppointment(type){
+  if(!savedAppointments[type]){
+    toast("Não há agendamento para cancelar.");
+    return;
+  }
+
+  savedAppointments[type] = null;
+  toast("Agendamento cancelado com sucesso.");
+
+  setTimeout(() => {
+    openInternalBenefitApp(slides.find(x => x.logoKey === type));
+  }, 450);
+}
+
+function rescheduleAppointment(type){
+  const oldAppointment = savedAppointments[type];
+
+  if(!oldAppointment){
+    startSchedule(type);
+    return;
+  }
+
+  scheduleState = {
+    type:type,
+    service:oldAppointment.service,
+    date:null,
+    professional:null,
+    time:null,
+    appointmentId:(adminAppointments.find(a=>a.source==="Aplicativo" && a.type===type && a.status==="Confirmado")||{}).id || null
+  };
+
+  renderScheduleCalendar();
+}
+
+function startSchedule(type){
+  const existing = savedAppointments[type];
+  if(existing){
+    const today = new Date();
+    today.setHours(0,0,0,0);
+    const scheduledDate = new Date(existing.date);
+    scheduledDate.setHours(0,0,0,0);
+    if(today <= scheduledDate){
+      toast("Você já possui uma consulta agendada. Cancele ou aguarde a data passar para agendar outra.");
+      showMyAppointment(type);
+      return;
+    }
+    savedAppointments[type] = null;
+  }
+  scheduleState = {type:type, service:null, date:null, professional:null, time:null};
+  renderScheduleServices();
+}
+
+function renderScheduleServices(){
+  const d = scheduleData[scheduleState.type];
+  const content = document.getElementById("internalAppContent");
+  document.getElementById("internalAppTitle").textContent = d.title;
+
+  content.innerHTML = `
+    <div class="internal-app-hero">
+      <div class="app-icon">${d.icon}</div>
+      <h3>${d.title}</h3>
+      <p>Escolha o tipo de atendimento para iniciar seu agendamento.</p>
+    </div>
+    <div class="internal-app-card">
+      <div class="schedule-step">
+        <div class="schedule-label">${d.serviceLabel}</div>
+        <div class="schedule-service-grid">
+          ${d.services.map((item, i) => `
+            <button class="schedule-service ${item[2] || ""}" onclick="selectScheduleService(${i})">
+              <strong>${item[0]}</strong>
+              <span>${item[1]}</span>
+              ${item[2] === "urgent" ? '<span class="urgent-badge">Agendamento urgente</span>' : ""}
+            </button>
+          `).join("")}
+        </div>
+        <button class="schedule-back" onclick="openInternalBenefitApp(slides.find(x => x.logoKey === '${scheduleState.type}'))">← Voltar</button>
+      </div>
+    </div>
+  `;
+}
+
+function selectScheduleService(index){
+  const d = scheduleData[scheduleState.type];
+  scheduleState.service = d.services[index][0];
+  scheduleState.date = null;
+  scheduleState.professional = null;
+  scheduleState.time = null;
+  renderScheduleCalendar();
+}
+
+function getScheduleDays(){
+  const result = [];
+  const base = new Date();
+  base.setHours(12,0,0,0);
+  const availabilityPattern = [3,0,2,1,3,0,2,3,1,0,3,2,0,3];
+
+  for(let i=1;i<=45;i++){
+    const date = new Date(base);
+    date.setDate(base.getDate()+i);
+    const weekday = date.getDay();
+
+    if(weekday !== 2 && weekday !== 4) continue;
+
+    const index = result.length;
+    result.push({
+      date,
+      availability: availabilityPattern[index % availabilityPattern.length]
+    });
+  }
+  return result;
+}
+
+function formatScheduleDate(date){
+  return date.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"});
+}
+
+function formatScheduleWeekday(date){
+  return date.toLocaleDateString("pt-BR",{weekday:"short"}).replace(".","");
+}
+
+function getAdminDateConfig(type, date){
+  const key = date.toISOString().slice(0,10);
+  return (typeof adminBenefitConfig !== "undefined" && adminBenefitConfig[type] && adminBenefitConfig[type].days[key]) || null;
+}
+
+function getUnifiedBookings(type, dateKey){
+  const list=[];
+  if(typeof adminAppointments !== "undefined"){
+    adminAppointments.filter(a=>a.type===type && a.status!=="Cancelado" && new Date(a.date).toISOString().slice(0,10)===dateKey).forEach(a=>list.push(a));
+  }
+  return list;
+}
+
+function renderScheduleCalendar(){
+  const d = scheduleData[scheduleState.type];
+  const days = getScheduleDays();
+  const content = document.getElementById("internalAppContent");
+
+  content.innerHTML = `
+    <div class="internal-app-hero">
+      <div class="app-icon">${d.icon}</div>
+      <h3>${d.title}</h3>
+      <p><strong>${scheduleState.service}</strong><br>Agora escolha uma data disponível.</p>
+    </div>
+    <div class="internal-app-card">
+      <div class="schedule-step">
+        <div class="schedule-label">Escolha o dia — somente terça e quinta</div>
+        <div class="schedule-calendar">
+          ${days.map((item, i) => {
+            const key=item.date.toISOString().slice(0,10);
+            const cfg=getAdminDateConfig(scheduleState.type,item.date);
+            const count=cfg && cfg.enabled ? cfg.professionals.length : 0;
+            return `
+              <button class="schedule-day ${count===0 ? "disabled" : "available"}"
+                ${count===0 ? "disabled" : `onclick="selectScheduleDate(${i})"`}>
+                <span class="day-name">${formatScheduleWeekday(item.date)}</span>
+                <span class="day-number">${formatScheduleDate(item.date)}</span>
+                <span class="availability">${count===0 ? "Sem atendimento" : count===1 ? "1 disponível" : count===2 ? "2 disponíveis" : "3 disponíveis"}</span>
+              </button>`;
+          }).join("")}
+        </div>
+        <button class="schedule-back" onclick="renderScheduleServices()">← Voltar para serviços</button>
+      </div>
+    </div>
+  `;
+}
+
+function selectScheduleDate(index){
+  const day = getScheduleDays()[index];
+  const cfg = getAdminDateConfig(scheduleState.type, day.date);
+  scheduleState.date = day.date;
+  scheduleState.professional = null;
+  scheduleState.time = null;
+  renderScheduleProfessionals(cfg ? cfg.professionals.length : 0);
+}
+
+function renderScheduleProfessionals(availability){
+  const d = scheduleData[scheduleState.type];
+  const content = document.getElementById("internalAppContent");
+  const cfg=getAdminDateConfig(scheduleState.type,scheduleState.date);
+  const people=(cfg && cfg.enabled ? cfg.professionals : []).slice(0,availability);
+  const bookings=getUnifiedBookings(scheduleState.type,scheduleState.date.toISOString().slice(0,10));
+  const freePeople=people.filter(p=>!bookings.some(a=>a.professional===p));
+
+  content.innerHTML = `
+    <div class="internal-app-hero">
+      <div class="app-icon">${d.icon}</div>
+      <h3>${d.title}</h3>
+      <p><strong>${scheduleState.service}</strong><br>${scheduleState.date.toLocaleDateString("pt-BR")} — escolha o profissional.</p>
+    </div>
+    <div class="internal-app-card">
+      <div class="schedule-step">
+        <div class="schedule-label">Profissionais disponíveis</div>
+        <div class="schedule-people">
+          ${freePeople.length ? freePeople.map(person => `
+            <button class="schedule-person" onclick="selectScheduleProfessional('${person}')">
+              <div class="schedule-avatar">${person.replace("Pessoa ","P")}</div>
+              <div class="schedule-person-info"><strong>${person}</strong><span>Disponível para este dia</span></div>
+            </button>`).join("") : '<div class="schedule-empty">Não há profissionais livres nesta data.</div>'}
+        </div>
+        <button class="schedule-back" onclick="renderScheduleCalendar()">← Voltar para calendário</button>
+      </div>
+    </div>
+  `;
+}
+
+function selectScheduleProfessional(person){
+  scheduleState.professional = person;
+  scheduleState.time = null;
+  renderScheduleTimes();
+}
+
+function getScheduleTimes(){
+  return ["09:00","09:30","10:00","10:30","11:00","11:30"];
+}
+
+function getAvailableScheduleTimes(type,date,professional){
+  const cfg=getAdminDateConfig(type,date);
+  const times=(cfg && cfg.enabled ? cfg.times : getScheduleTimes()).slice();
+  const key=date.toISOString().slice(0,10);
+  const bookings=getUnifiedBookings(type,key);
+  return times.filter(t=>!bookings.some(a=>a.professional===professional && a.time===t));
+}
+
+function renderScheduleTimes(){
+  const d = scheduleData[scheduleState.type];
+  const times = getAvailableScheduleTimes(scheduleState.type,scheduleState.date,scheduleState.professional);
+  const content = document.getElementById("internalAppContent");
+
+  content.innerHTML = `
+    <div class="internal-app-hero">
+      <div class="app-icon">${d.icon}</div>
+      <h3>${d.title}</h3>
+      <p><strong>${scheduleState.service}</strong><br>${scheduleState.date.toLocaleDateString("pt-BR")} · ${scheduleState.professional}</p>
+    </div>
+    <div class="internal-app-card">
+      <div class="schedule-step">
+        <div class="schedule-label">Horários disponíveis</div>
+        ${times.length ? `<div class="schedule-slots">${times.map(time => `<button class="schedule-slot" onclick="selectScheduleTime('${time}')">${time}</button>`).join("")}</div>` : '<div class="schedule-empty">Não há horários livres para este profissional nesta data.</div>'}
+        <button class="schedule-back" onclick="renderScheduleProfessionals(getAdminDateConfig(scheduleState.type,scheduleState.date)?.professionals.length || 0)">← Voltar para profissionais</button>
+      </div>
+    </div>
+  `;
+}
+
+function selectScheduleTime(time){
+  scheduleState.time = time;
+  renderScheduleConfirmation();
+}
+
+function renderScheduleConfirmation(){
+  const d = scheduleData[scheduleState.type];
+  const content = document.getElementById("internalAppContent");
+
+  content.innerHTML = `
+    <div class="internal-app-hero">
+      <div class="app-icon">${d.icon}</div>
+      <h3>Confirmar agendamento</h3>
+      <p>Confira os dados antes de confirmar sua consulta.</p>
+    </div>
+    <div class="internal-app-card">
+      <div class="schedule-step">
+        <div class="schedule-summary">
+          <strong>${scheduleState.service}</strong>
+          <p>Data: ${scheduleState.date.toLocaleDateString("pt-BR")}<br>
+          Profissional: ${scheduleState.professional}<br>
+          Horário: ${scheduleState.time}</p>
+        </div>
+        <button class="internal-app-action schedule-confirm" onclick="confirmSchedule()">CONFIRMAR AGENDAMENTO</button>
+        <button class="schedule-back" onclick="renderScheduleTimes()">← Alterar horário</button>
+      </div>
+    </div>
+  `;
+}
+
+function confirmSchedule(){
+  const d = scheduleData[scheduleState.type];
+  const existingId=scheduleState.appointmentId || null;
+  savedAppointments[scheduleState.type] = {
+    service:scheduleState.service,
+    date:new Date(scheduleState.date),
+    professional:scheduleState.professional,
+    time:scheduleState.time
+  };
+
+  adminAppointments=adminAppointments.filter(a=>a.id!==existingId && !(a.source==="Aplicativo" && a.type===scheduleState.type && a.status==="Confirmado"));
+  adminAppointments.push({id:existingId || "APP-"+(adminAppointmentSeq++),type:scheduleState.type,service:scheduleState.service,date:new Date(scheduleState.date),professional:scheduleState.professional,time:scheduleState.time,source:"Aplicativo",status:"Confirmado"});
+  scheduleState.appointmentId=null;
+
+  toast(`Consulta ${d.title === "Assistência Jurídica" ? "jurídica" : "contábil"} agendada com ${scheduleState.professional} às ${scheduleState.time}.`);
+  setTimeout(() => { showMyAppointment(scheduleState.type); }, 500);
 }
 
 function openPropaganda(i){
@@ -2695,6 +3378,21 @@ function finishRegister(){
     return;
   }
 
+  const cpf = document.getElementById("cpfServidorConf").value.trim();
+  const nome = document.getElementById("nomeServidorConf").value.trim() || nomeExib;
+  const plano = Number(selectedPlanValue || 65);
+  const cidade = document.getElementById("cidadeServidorConf") ? document.getElementById("cidadeServidorConf").value.trim() : "Bahia";
+  const vinculo = document.getElementById("tipoServidorConf") ? document.getElementById("tipoServidorConf").value : "Municipal";
+  associadosDemo.unshift({
+    nome:nome, vinculo:vinculo, local:cidade || "Bahia", cpf:cpf || "Não informado", matricula:"Cadastro pelo app",
+    orgao:"Não informado", cargo:"Não informado", cel:document.getElementById("contatoServidorConf").value.trim() || "Não informado",
+    email:document.getElementById("emailServidorConf").value.trim() || "Não informado", margem:plano,
+    plano:`Plano R$ ${plano.toFixed(2).replace('.',',')}/mês`, desde:new Date().toLocaleDateString("pt-BR"),
+    status:"ADIMPLENTE", mensalidade:plano, vencimento:"10/09/2026",
+    assinatura:{tipo:"Eletrônica", protocolo:document.getElementById("signatureProtocol").textContent, data:document.getElementById("signatureDate").textContent, horario:document.getElementById("signatureTime").textContent},
+    obs:"Cadastro realizado por autocadastro no aplicativo; termo assinado eletronicamente."
+  });
+  totalAssociados++;
   document.getElementById("overlayReg5").classList.remove("show");
   document.getElementById("overlayRegSuccess").classList.add("show");
 }
@@ -2810,6 +3508,8 @@ var associadosDemo = [
   {nome:"Juliana Ribeiro Matos", vinculo:"Municipal", local:"Feira de Santana", cpf:"567.890.123-45", matricula:"2023-67122", orgao:"Prefeitura de Feira de Santana", cargo:"Analista de Gestão", cel:"(75) 94444-5521", email:"juliana.matos@email.com", margem:65, plano:"Plano R$ 65,00/mês", desde:"29/07/2026", status:"ADIMPLENTE", mensalidade:65, vencimento:"15/09/2026", obs:"Cadastro e termo sem pendências."}
 ];
 
+var currentAccessRole = "guest";
+
 function openAdminLogin(){
   document.getElementById("overlayLogin1").classList.remove("show");
   document.getElementById("adminUser").value = "";
@@ -2824,13 +3524,106 @@ function closeAdminLogin(){
 function finishAdminLogin(){
   var u = document.getElementById("adminUser").value.trim();
   var p = document.getElementById("adminSenha").value;
-  if(!u || !p){ toast("Informe usuário e senha do gestor."); return; }
-  closeAdminLogin();
-  clearInterval(timer);
-  renderAdminStats();
-  document.getElementById("adminView").classList.add("show");
-  toast("Bem-vindo ao painel administrativo.");
+  if(!u || !p){ toast("Informe usuário e senha."); return; }
+
+  if(u === "1" && p === "1"){
+    closeAdminLogin(); clearInterval(timer);
+    currentAccessRole = "admin";
+    renderAdminStats();
+    document.getElementById("adminView").classList.add("show");
+    toast("Bem-vindo ao painel administrativo.");
+    return;
+  }
+
+  if(u === "2" && p === "2"){
+    closeAdminLogin(); clearInterval(timer);
+    currentAccessRole = "vendor";
+    openVendorPanel();
+    return;
+  }
+
+  toast("Login ou senha inválidos.");
 }
+function openVendorPanel(){
+  renderVendorStats();
+  renderVendorDemo();
+  document.getElementById("vendorView").classList.add("show");
+  toast("Bem-vindo ao painel do vendedor.");
+}
+function openVendorDrawer(){document.getElementById("vendorDrawer").classList.add("show");document.getElementById("vendorMask").classList.add("show");}
+function closeVendorDrawer(){document.getElementById("vendorDrawer").classList.remove("show");document.getElementById("vendorMask").classList.remove("show");}
+function switchVendorPane(id,el){document.querySelectorAll(".vendor-pane").forEach(p=>p.classList.remove("active"));document.getElementById(id).classList.add("active");document.querySelectorAll(".vendor-item").forEach(i=>i.classList.remove("active"));if(el&&el.classList.contains("vendor-item"))el.classList.add("active");closeVendorDrawer();document.querySelector(".vendor-main").scrollTop=0;if(id==='ven-meus')renderVendorStats();}
+function renderVendorStats(){
+  const mine=associadosDemo.filter(a=>a.cadastradoPor === "Vendedor 2");
+  document.getElementById("vendorAssocCount").textContent=mine.length;
+  document.getElementById("vendorAssocList").innerHTML=mine.length ? mine.map(a=>`<div class="assoc-row"><div class="assoc-av">${a.nome.split(" ").map(n=>n[0]).join("").substring(0,2).toUpperCase()}</div><div><strong>${a.nome}</strong><small>${a.vinculo} · ${a.local||"Bahia"} · ${a.plano||"Cadastro"}</small></div><span class="assoc-open">VER</span></div>`).join("") : '<p style="font-size:9px;color:#64748b">Você ainda não cadastrou associados.</p>';
+}
+function renderVendorDemo(){
+  const demoKeys=["telemedicina","clube","meritum","juridico","contabil","funerario"];
+  const icons={telemedicina:"⚕️",clube:"🎁",meritum:"🏆",juridico:"⚖️",contabil:"🧾",funerario:"🛡️"};
+  document.getElementById("vendorDemoGrid").innerHTML=demoKeys.map(key=>{
+    const i=slides.findIndex(s=>s.logoKey===key), s=slides[i];
+    return `<button class="vendor-demo-card" onclick="openBenefit(${i})"><strong>${icons[key]} ${s.title}</strong><small>${s.text}</small><span>ABRIR DEMONSTRAÇÃO ›</span></button>`;
+  }).join("");
+}
+function openVendorDemo(title,text){ const i=slides.findIndex(s=>s.title===title); if(i>=0) openBenefit(i); }
+function calcularMargemVendedor(){
+  const vinc=document.getElementById("vVinculo").value;
+  const margem=Math.floor(Math.random()*81)+20;
+  document.getElementById("vendorMarginValue").textContent=formatMoneyAdmin(margem);
+  document.getElementById("vendorMarginCalcLabel").textContent="Margem disponível calculada";
+  document.getElementById("vendorMarginCalcNote").textContent=vinc==="Estadual" ? "Servidor estadual: somente o Plano R$ 79,00/mês está disponível. A contratação depende da margem calculada." : "Margem calculada para este cadastro. Os planos serão liberados conforme o valor disponível.";
+  atualizarPlanosVendedor(margem,vinc);
+}
+function atualizarPlanosVendedor(margem,vinc){
+  document.querySelectorAll(".vendor-plan-option").forEach(function(label){
+    const input=label.querySelector("input"), valor=Number(input.getAttribute("data-value"));
+    const permitido=valor<=margem && (vinc!=="Estadual" || valor===79);
+    input.disabled=!permitido; label.style.opacity=permitido?"1":".48"; label.style.cursor=permitido?"pointer":"not-allowed";
+  });
+  const atual=document.querySelector('input[name="vPlano"]:checked');
+  if(!atual || atual.disabled){
+    const primeira=Array.from(document.querySelectorAll('input[name="vPlano"]')).find(i=>!i.disabled);
+    document.querySelectorAll('input[name="vPlano"]').forEach(i=>i.checked=false);
+    if(primeira) primeira.checked=true;
+  }
+}
+function validateVendorPlanStep(){
+  const termos=document.getElementById("vCheckTermos").checked;
+  const assinatura=document.getElementById("vCheckAssinatura").checked;
+  document.getElementById("vBtnStep4Next").disabled=!(termos&&assinatura&&document.querySelector('input[name="vPlano"]:checked'));
+}
+function salvarFichaVendedor(){
+  const nome=document.getElementById("vNome").value.trim(), cpf=document.getElementById("vCpf").value.trim(), mat=document.getElementById("vMatricula").value.trim();
+  if(!nome||!cpf||!mat){toast("Preencha nome, CPF e matrícula.");return;}
+  if(!document.getElementById("vTermo").checked||!document.getElementById("vDesconto").checked){toast("Confirme o termo e a autorização de desconto.");return;}
+  const margem=parseMoneyAdmin(document.getElementById("vendorMarginValue").textContent);
+  if(!margem){toast("Calcule a margem antes de salvar o cadastro.");return;}
+  const vinc=document.getElementById("vVinculo").value, planoInput=document.querySelector('input[name="vPlano"]:checked');
+  if(!planoInput){toast("Calcule a margem e selecione um plano disponível.");return;}
+  const planoValor=Number(planoInput.getAttribute("data-value"));
+  if(vinc==="Estadual"&&planoValor!==79){toast("Servidor estadual possui somente o Plano de R$ 79,00/mês.");return;}
+  if(planoValor>margem){toast("A margem disponível não comporta o plano selecionado.");return;}
+  const agora=new Date(), cidade=document.getElementById("vCidade").value.trim()||"Bahia";
+  associadosDemo.unshift({
+    nome:nome,vinculo:vinc,local:cidade,cpf:cpf,matricula:mat,
+    orgao:document.getElementById("vOrgao").value.trim()||"Não informado",cargo:document.getElementById("vCargo").value.trim()||"Não informado",
+    cel:document.getElementById("vCel").value.trim()||"Não informado",email:document.getElementById("vEmail").value.trim()||"Não informado",
+    sexo:document.getElementById("vSexo").value,nascimento:document.getElementById("vNasc").value,estadoCivil:document.getElementById("vEstCivil").value,
+    endereco:document.getElementById("vEnd").value,numero:document.getElementById("vNum").value,complemento:document.getElementById("vComp").value,
+    bairro:document.getElementById("vBairro").value,cidade:cidade,cep:document.getElementById("vCep").value,localTrabalho:document.getElementById("vLocal").value,
+    consultor:"Vendedor 2",margem:margem,plano:planoInput.value,desde:agora.toLocaleDateString("pt-BR"),status:"ADIMPLENTE",mensalidade:planoValor,vencimento:"10/09/2026",
+    cadastradoPor:"Vendedor 2",origem:"Vendedor",assinatura:{tipo:"Eletrônica",protocolo:"Cadastro realizado pelo vendedor",data:agora.toLocaleDateString("pt-BR"),horario:agora.toLocaleTimeString("pt-BR")},obs:"Cadastro realizado pelo painel do vendedor."
+  });
+  totalAssociados++; renderAdminStats(); renderVendorStats();
+  ["vNome","vNasc","vCpf","vRg","vCel","vEmail","vOrgao","vMatricula","vCargo","vLocal","vEnd","vNum","vComp","vBairro","vCidade","vCep","vConsultor"].forEach(id=>{const e=document.getElementById(id);if(e)e.value=""});
+  document.getElementById("vTermo").checked=false; document.getElementById("vDesconto").checked=false;
+  document.getElementById("vendorMarginValue").textContent="R$ 0,00"; document.getElementById("vendorMarginCalcLabel").textContent="Ainda não calculada";
+  atualizarPlanosVendedor(0,"Municipal");
+  toast("Associado cadastrado com sucesso!"); switchVendorPane("ven-meus",null);
+}
+function logoutVendor(){closeVendorDrawer();document.getElementById("vendorView").classList.remove("show");currentAccessRole="guest";toast("Sessão do vendedor encerrada.");restart();}
+
 function renderAdminStats(){
   var mun = Math.round(totalAssociados * 0.58);
   document.getElementById("assocCount").textContent = totalAssociados;
@@ -2902,6 +3695,7 @@ function atualizarPlanosAdmin(margem, vinc){
   }
 }
 function openAdminDetail(index){
+  window.currentAdminAssociateIndex = index;
   var a = associadosDemo[index];
   if(!a) return;
   var ini = a.nome.split(" ").map(function(n){return n[0]}).join("").substring(0,2).toUpperCase();
@@ -2952,8 +3746,15 @@ function salvarFicha(){
     cargo:document.getElementById("fCargo").value.trim() || "Não informado",
     cel:document.getElementById("fCel").value.trim() || "Não informado",
     email:document.getElementById("fEmail").value.trim() || "Não informado",
+    sexo:document.getElementById("fSexo").value, nascimento:document.getElementById("fNasc").value,
+    estadoCivil:document.getElementById("fEstCivil").value, endereco:document.getElementById("fEnd").value,
+    numero:document.getElementById("fNum").value, complemento:document.getElementById("fComp").value,
+    bairro:document.getElementById("fBairro").value, cidade:cidade, cep:document.getElementById("fCep").value,
+    localTrabalho:document.getElementById("fLocal").value, consultor:document.getElementById("fConsultor").value,
     margem:margem, plano:planoInput.value, desde:new Date().toLocaleDateString("pt-BR"),
-    status:"ADIMPLENTE", mensalidade:planoValor, vencimento:"10/09/2026", obs:"Cadastro realizado pelo painel administrativo."
+    status:"ADIMPLENTE", mensalidade:planoValor, vencimento:"10/09/2026",
+    assinatura:{tipo:"Eletrônica", protocolo:document.getElementById("signatureProtocol")?.textContent || "Não informado", data:document.getElementById("signatureDate")?.textContent || new Date().toLocaleDateString("pt-BR"), horario:document.getElementById("signatureTime")?.textContent || "Não informado"},
+    obs:"Cadastro realizado pelo autoatendimento e assinatura eletrônica confirmada."
   });
   totalAssociados++;
   renderAdminStats();
@@ -2966,6 +3767,237 @@ function salvarFicha(){
   atualizarPlanosAdmin(0, "Municipal");
   switchAdminPane("adm-lista", document.getElementById("adm-menu-lista"));
   toast("Associado cadastrado com sucesso!");
+}
+
+
+/* ================= CENTRAL DE BENEFÍCIOS / AGENDA ADMIN ================= */
+var adminBenefitConfig = {
+  juridico:{days:{}, professionals:["Pessoa 1","Pessoa 2","Pessoa 3"]},
+  contabil:{days:{}, professionals:["Pessoa 1","Pessoa 2","Pessoa 3"]}
+};
+var adminAppointments = [];
+var adminAppointmentSeq = 1;
+
+function seedAdminBenefitConfig(){
+  ["juridico","contabil"].forEach(function(type){
+    getScheduleDays().forEach(function(item){
+      const key = item.date.toISOString().slice(0,10);
+      adminBenefitConfig[type].days[key] = {
+        enabled:true,
+        professionals: scheduleData[type].professionals.slice(0,item.availability),
+        times:getScheduleTimes().slice()
+      };
+    });
+  });
+}
+seedAdminBenefitConfig();
+
+function syncAppAppointmentToAdmin(type){
+  const a = savedAppointments[type];
+  adminAppointments = adminAppointments.filter(x => !(x.source === "Aplicativo" && x.type === type));
+  if(a){
+    adminAppointments.push({id:"APP-"+(adminAppointmentSeq++), type:type, service:a.service, date:new Date(a.date), professional:a.professional, time:a.time, source:"Aplicativo", status:"Confirmado"});
+  }
+}
+
+function renderBenefitAdmin(){
+  syncAppAppointmentToAdmin("juridico");
+  syncAppAppointmentToAdmin("contabil");
+  renderAdminAgenda();
+}
+
+function openBenefitAdminConfig(type){
+  const d=scheduleData[type];
+  const content=document.getElementById("internalAppContent");
+  document.getElementById("internalAppTitle").textContent="Central · "+d.title;
+  const days=Object.entries(adminBenefitConfig[type].days);
+  content.innerHTML=`
+    <div class="internal-app-hero"><div class="app-icon">${d.icon}</div><h3>Configuração de atendimento</h3><p>Defina quais datas, profissionais e horários ficam disponíveis para o aplicativo.</p></div>
+    <div class="internal-app-card">
+      <div class="schedule-step">
+        <div class="schedule-label">Datas de atendimento</div>
+        <div class="admin-availability-list">
+          ${days.map(([key,cfg])=>{
+            const date=new Date(key+"T12:00:00");
+            return `<div class="admin-availability-row" style="display:block"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><div><strong>${date.toLocaleDateString("pt-BR",{weekday:"long",day:"2-digit",month:"2-digit"})}</strong><small>${cfg.enabled?cfg.professionals.length+" profissional(is) · "+cfg.times.length+" horário(s)":"Atendimento bloqueado"}</small></div><button class="benefit-admin-btn ${cfg.enabled?'danger':'primary'}" onclick="toggleAdminDay('${type}','${key}')">${cfg.enabled?'BLOQUEAR':'LIBERAR'}</button></div>${cfg.enabled?`<div style="margin-top:9px"><small style="font-weight:900">PROFISSIONAIS</small><div class="admin-mini-actions">${d.professionals.map(p=>`<button class="${cfg.professionals.includes(p)?'':'cancel'}" onclick="toggleAdminProfessional('${type}','${key}','${p}')">${p} ${cfg.professionals.includes(p)?'✓':'✕'}</button>`).join('')}</div><small style="display:block;margin-top:8px;font-weight:900">HORÁRIOS</small><div class="admin-mini-actions">${getScheduleTimes().map(t=>`<button class="${cfg.times.includes(t)?'':'cancel'}" onclick="toggleAdminTime('${type}','${key}','${t}')">${t} ${cfg.times.includes(t)?'✓':'✕'}</button>`).join('')}</div></div>`:''}</div>`;
+          }).join("")}
+        </div>
+        <button class="schedule-back" onclick="openBenefitAdminPanel('${type}')">← Voltar para central</button>
+      </div>
+    </div>`;
+  document.getElementById("internalAppLayer").classList.add("show");
+}
+
+function openBenefitAdminPanel(type){
+  const d=scheduleData[type];
+  const content=document.getElementById("internalAppContent");
+  document.getElementById("internalAppTitle").textContent="Central · "+d.title;
+  content.innerHTML=`
+    <div class="internal-app-hero"><div class="app-icon">${d.icon}</div><h3>Gerenciar ${type==='juridico'?'Jurídico':'Contábil'}</h3><p>Controle profissionais, horários e datas.</p></div>
+    <div class="internal-app-card"><div class="benefit-admin-actions">
+      <button class="benefit-admin-btn primary" onclick="openBenefitAdminConfig('${type}')">📅 DATAS E DISPONIBILIDADE</button>
+      <button class="benefit-admin-btn" onclick="openManualAppointment('${type}')">＋ AGENDAR PELO ADMIN</button>
+    </div></div>
+    <div class="internal-app-card"><h4>Profissionais</h4><p>${d.professionals.join(" · ")}</p></div>`;
+  document.getElementById("internalAppLayer").classList.add("show");
+}
+
+function toggleAdminDay(type,key){
+  adminBenefitConfig[type].days[key].enabled=!adminBenefitConfig[type].days[key].enabled;
+  openBenefitAdminConfig(type);
+}
+function toggleAdminProfessional(type,key,person){
+  const cfg=adminBenefitConfig[type].days[key];
+  if(cfg.professionals.includes(person)) cfg.professionals=cfg.professionals.filter(p=>p!==person);
+  else cfg.professionals.push(person);
+  openBenefitAdminConfig(type);
+}
+function toggleAdminTime(type,key,time){
+  const cfg=adminBenefitConfig[type].days[key];
+  if(cfg.times.includes(time)) cfg.times=cfg.times.filter(t=>t!==time);
+  else cfg.times.push(time);
+  cfg.times.sort();
+  openBenefitAdminConfig(type);
+}
+
+function openManualAppointment(type){
+  const d=scheduleData[type];
+  const dates=Object.entries(adminBenefitConfig[type].days).filter(([k,c])=>c.enabled);
+  const content=document.getElementById("internalAppContent");
+  document.getElementById("internalAppTitle").textContent="Agendamento Administrativo";
+  content.innerHTML=`
+    <div class="internal-app-hero"><div class="app-icon">${d.icon}</div><h3>Agendar consulta</h3><p>Use esta tela para registrar atendimentos recebidos por WhatsApp ou presencialmente.</p></div>
+    <div class="internal-app-card">
+      <div class="benefit-admin-form">
+        <div class="full"><label>Associado</label><select id="admBookAssociate">${associadosDemo.map((a,i)=>`<option value="${i}">${a.nome} · ${a.cpf}</option>`).join("")}</select></div>
+        <div class="full"><label>Serviço</label><select id="admBookService">${d.services.map(x=>`<option>${x[0]}</option>`).join("")}</select></div>
+        <div><label>Data</label><select id="admBookDate" onchange="refreshAdminBookingOptions('${type}')">${dates.map(([k])=>`<option value="${k}">${new Date(k+"T12:00:00").toLocaleDateString("pt-BR",{weekday:"long",day:"2-digit",month:"2-digit"})}</option>`).join("")}</select></div>
+        <div><label>Profissional</label><select id="admBookProfessional" onchange="refreshAdminBookingTimes('${type}')"></select></div>
+        <div class="full"><label>Horário</label><select id="admBookTime"></select></div>
+        <div class="full"><button class="benefit-admin-btn primary" style="width:100%" onclick="saveManualAppointment('${type}')">CONFIRMAR AGENDAMENTO</button></div>
+      </div>
+      <button class="schedule-back" style="margin-top:9px" onclick="renderBenefitAdmin()">← Voltar para central</button>
+    </div>`;
+  document.getElementById("internalAppLayer").classList.add("show");
+  refreshAdminBookingOptions(type);
+}
+
+function refreshAdminBookingOptions(type){
+  const key=document.getElementById("admBookDate").value;
+  const cfg=adminBenefitConfig[type].days[key];
+  const bookings=adminAppointments.filter(a=>a.type===type && a.status!=="Cancelado" && new Date(a.date).toISOString().slice(0,10)===key);
+  const baseTimes=cfg?.times||[];
+  const people=(cfg?.professionals||[]).filter(p=>baseTimes.some(t=>!bookings.some(a=>a.professional===p && a.time===t)));
+  const psel=document.getElementById("admBookProfessional");
+  psel.innerHTML=people.length?people.map(p=>`<option>${p}</option>`).join(""):'<option value="">Nenhum profissional disponível</option>';
+  refreshAdminBookingTimes(type);
+}
+
+function refreshAdminBookingTimes(type){
+  const key=document.getElementById("admBookDate").value;
+  const professional=document.getElementById("admBookProfessional").value;
+  const cfg=adminBenefitConfig[type].days[key];
+  const bookings=adminAppointments.filter(a=>a.type===type && a.status!=="Cancelado" && new Date(a.date).toISOString().slice(0,10)===key && a.professional===professional);
+  const times=(cfg?.times||[]).filter(t=>!bookings.some(a=>a.time===t));
+  const tsel=document.getElementById("admBookTime");
+  tsel.innerHTML=times.length?times.map(t=>`<option>${t}</option>`).join(""):'<option value="">Nenhum horário disponível</option>';
+}
+
+function saveManualAppointment(type){
+  const key=document.getElementById("admBookDate").value;
+  const professional=document.getElementById("admBookProfessional").value;
+  const time=document.getElementById("admBookTime").value;
+  if(!professional || !time){toast("Não há profissional ou horário disponível nessa data.");return;}
+  const conflict=adminAppointments.some(a=>a.type===type && a.status!=="Cancelado" && new Date(a.date).toISOString().slice(0,10)===key && a.professional===professional && a.time===time);
+  if(conflict){toast("Este horário já está ocupado.");return;}
+  const idx=Number(document.getElementById("admBookAssociate").value);
+  const date=new Date(key+"T12:00:00");
+  adminAppointments.push({id:"ADM-"+(adminAppointmentSeq++),type:type,service:document.getElementById("admBookService").value,date:date,professional:professional,time:time,source:"Administrativo",status:"Confirmado",associateIndex:idx,associate:associadosDemo[idx]?.nome||"Associado"});
+  toast("Agendamento realizado pelo administrador.");
+  renderBenefitAdmin();
+}
+
+function renderAdminAgenda(){
+  const box=document.getElementById("adminAgendaList"); if(!box)return;
+  if(!adminAppointments.length){box.innerHTML='<div class="schedule-empty">Nenhum agendamento registrado.</div>';return;}
+  box.innerHTML=adminAppointments.slice().sort((a,b)=>new Date(a.date)-new Date(b.date)).map(a=>{
+    const label=a.type==='juridico'?'Jurídico':'Contábil';
+    const nome=a.associate||"Agendado pelo app";
+    return `<div class="admin-agenda-row"><strong>${label} · ${a.service}</strong><small>${new Date(a.date).toLocaleDateString("pt-BR")} às ${a.time} · ${a.professional}<br>${nome} · Origem: ${a.source} · ${a.status}</small><div class="admin-mini-actions"><button onclick="adminReschedule('${a.id}')">REMARCAR</button><button class="cancel" onclick="adminCancelAppointment('${a.id}')">CANCELAR</button></div></div>`;
+  }).join("");
+}
+
+function adminCancelAppointment(id){
+  const a=adminAppointments.find(x=>x.id===id); if(!a)return;
+  a.status="Cancelado";
+  if(a.source==="Aplicativo") savedAppointments[a.type]=null;
+  renderAdminAgenda();
+  toast("Agendamento cancelado.");
+}
+function adminReschedule(id){
+  const a=adminAppointments.find(x=>x.id===id); if(!a)return;
+  if(a.source==="Aplicativo"){
+    scheduleState={type:a.type,service:a.service,date:null,professional:null,time:null,appointmentId:id};
+    renderScheduleCalendar();
+    return;
+  }
+  a.status="Cancelado";
+  openManualAppointment(a.type);
+  toast("Escolha novamente a data, profissional e horário para remarcar.");
+}
+
+function generateAssociatePDF(index){
+  const a=associadosDemo[index];
+  if(!a){ toast("Associado não encontrado."); return; }
+
+  const sig=a.assinatura||{tipo:"Eletrônica",protocolo:"Não informado",data:"Não informado",horario:"Não informado"};
+  const esc = (value) => String(value ?? "Não informado")
+    .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+
+  const endereco=[a.endereco,a.numero,a.complemento,a.bairro,a.cidade,a.cep].filter(Boolean).join(", ") || "Não informado";
+
+  // Abre uma janela simples de impressão. O usuário escolhe "Salvar como PDF"
+  // no diálogo do navegador. Não usamos impressão automática, evitando travamentos.
+  const w=window.open("","_blank");
+  if(!w){
+    toast("O navegador bloqueou a janela. Permita pop-ups para gerar a ficha.");
+    return;
+  }
+
+  const html=`<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Ficha do Associado - ${esc(a.nome)}</title>
+<style>
+*{box-sizing:border-box}body{font-family:Arial,sans-serif;color:#172033;padding:35px;line-height:1.45;max-width:900px;margin:auto}
+h1{color:#07549a;font-size:22px;margin-bottom:5px}h2{font-size:13px;color:#df252d;border-bottom:2px solid #df252d;padding-bottom:5px;margin-top:25px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.box{border:1px solid #ddd;border-radius:8px;padding:9px}.box b{display:block;font-size:9px;color:#64748b;text-transform:uppercase;margin-bottom:3px}
+.sig{margin-top:25px;border-top:1px solid #222;width:300px;padding-top:8px}.foot{margin-top:30px;font-size:10px;color:#64748b}
+.actions{position:sticky;top:0;background:white;padding:10px 0 15px;border-bottom:1px solid #ddd;margin-bottom:15px;display:flex;gap:8px}
+button{border:0;border-radius:8px;padding:10px 14px;background:#07549a;color:#fff;font-weight:700;cursor:pointer}button.secondary{background:#64748b}
+@media print{body{padding:0;max-width:none}.actions{display:none}}
+</style></head><body>
+<div class="actions"><button onclick="window.print()">📄 Imprimir / Salvar como PDF</button><button class="secondary" onclick="window.close()">Fechar</button></div>
+<h1>AJUBAHIA — Ficha do Associado</h1>
+<p>Documento gerado pelo Painel Administrativo.</p>
+<h2>Dados pessoais</h2><div class="grid">
+<div class="box"><b>Nome</b>${esc(a.nome)}</div><div class="box"><b>CPF</b>${esc(a.cpf)}</div>
+<div class="box"><b>Sexo</b>${esc(a.sexo||"Não informado")}</div><div class="box"><b>Nascimento</b>${esc(a.nascimento||"Não informado")}</div>
+<div class="box"><b>Estado civil</b>${esc(a.estadoCivil||"Não informado")}</div><div class="box"><b>Telefone</b>${esc(a.cel)}</div>
+<div class="box"><b>E-mail</b>${esc(a.email)}</div><div class="box"><b>Endereço</b>${esc(endereco)}</div></div>
+<h2>Vínculo e plano</h2><div class="grid">
+<div class="box"><b>Vínculo</b>${esc(a.vinculo)}</div><div class="box"><b>Órgão</b>${esc(a.orgao)}</div>
+<div class="box"><b>Matrícula</b>${esc(a.matricula)}</div><div class="box"><b>Cargo</b>${esc(a.cargo)}</div>
+<div class="box"><b>Plano</b>${esc(a.plano)}</div><div class="box"><b>Margem</b>${esc(formatMoneyAdmin(a.margem))}</div></div>
+<h2>Assinatura</h2><p>Assinatura eletrônica confirmada no processo de filiação.</p>
+<div class="sig">Assinatura eletrônica<br><b>${esc(sig.protocolo)}</b><br>Data: ${esc(sig.data)} · Horário: ${esc(sig.horario)}</div>
+<div class="foot">Este documento é uma ficha demonstrativa gerada pelo sistema.</div>
+</body></html>`;
+
+  w.document.open();
+  w.document.write(html);
+  w.document.close();
+  w.focus();
 }
 
 /* ================== CHATBOT ================== */
